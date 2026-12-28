@@ -17,7 +17,7 @@ const vimg=(k,left)=>`<img src="img/v-${k}-${left?'l':'r'}.webp" alt="" draggabl
 /* ---------- passing traffic ---------- */
 const lane=$('lane');let cars=0;
 function send(k,left,quick){if(calm||cars>7)return;k=k||['truck','bus','taxi','scooter','cycle','taxi','scooter','cow'][Math.random()*8|0];
- const sc=innerWidth<760?.5:.72,[w,h]=V[k],b=document.createElement('button');b.className='veh';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.width=w*sc+'px';b.style.height=h*sc+'px';b.innerHTML=vimg(k,left);lane.appendChild(b);cars++;
+ const sc=innerWidth<760?.62:Math.min(.98,.62+innerWidth/4800),[w,h]=V[k],b=document.createElement('button');b.className='veh';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.width=w*sc+'px';b.style.height=h*sc+'px';b.innerHTML=vimg(k,left);lane.appendChild(b);cars++;
  const sp={cow:34,cycle:80,bus:170,truck:150,taxi:240,scooter:260}[k]*(quick||1)*(innerWidth<760?.7:1),W=innerWidth+w*sc+20,a=b.animate([{transform:`translateX(${left?innerWidth+10:-w*sc-10}px)`},{transform:`translateX(${left?-w*sc-10:innerWidth+10}px)`}],{duration:W/sp*1000});
  b.firstChild.animate([{translate:'0 0'},{translate:'0 -2px'},{translate:'0 0'}],{duration:k==='cow'?700:240,iterations:Infinity});
  b.onclick=()=>{fx(V[k][2]);bub(b,V[k][3]);a.playbackRate=k==='cow'?1:1.8};a.onfinish=()=>{b.remove();cars--}}
@@ -97,7 +97,7 @@ let pt=0;function tick(t){rf=0;const dt=Math.min(.04,(t-pt)/1000||.016);pt=t;if(
  for(const f of G.fx){f.a-=dt;f.y-=30*dt}G.fx=G.fx.filter(f=>f.a>0);draw();if(live())rf=requestAnimationFrame(tick)}
 let seen=false;const live=()=>seen&&!document.hidden&&(G.run||!calm);const kick=()=>{if(!rf&&G){pt=performance.now();rf=requestAnimationFrame(tick)}};
 function over(win){const sec=Math.min(END,G.t|0);S.rush=Math.max(S.rush,sec);G.run=false;RD.playing=false;cv.style.touchAction='pan-y';go.hidden=false;go.textContent='Drive again';$('rushH').hidden=true;msg.textContent=win?`Made it to the office with ${G.pt} points. HR would like to know how.`:`Survived ${sec} seconds and ${G.pt} points. A normal Tuesday at the junction.`;fx(win?'tada':'crickets');const b=cv.getBoundingClientRect();if(win&&!calm)confetti(b.left+b.width/2,b.top+b.height/2,70);draw();kick()}
-go.addEventListener('click',()=>{fit();reset(true);RD.playing=true;RD.hide();$('ttb').classList.add('off');go.hidden=true;$('rushH').hidden=false;cv.style.touchAction='none';msg.textContent='Move with the pointer, a finger, or ↑ ↓. Horn clears the lane. Cows ignore it.';fx('honk');cv.focus({preventScroll:true});const b=cv.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight-90)scrollBy({top:b.top-80,behavior:calm?'instant':'smooth'});kick()});
+go.addEventListener('click',()=>{fit();reset(true);RD.playing=true;RD.hide();$('ttb').classList.add('off');go.hidden=true;$('rushH').hidden=false;cv.style.touchAction='none';msg.textContent='Move with the pointer, a finger, or ↑ ↓. Horn clears the lane. Cows ignore it.';fx('honk');cv.focus({preventScroll:true});const b=cv.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight-$('road').offsetHeight-6)scrollBy({top:b.top-80,behavior:calm?'instant':'smooth'});kick()});
 $('rushH').addEventListener('click',rushHonk);
 const toLane=e=>{if(!G.run)return;const b=cv.getBoundingClientRect();G.ty=Math.max(0,Math.min(3,Math.floor(((e.clientY-b.top)/b.height-.27)/.7*LN)))};
 cv.addEventListener('pointermove',toLane);cv.addEventListener('pointerdown',toLane);
