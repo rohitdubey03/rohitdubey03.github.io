@@ -49,7 +49,7 @@ const cowP=.47;function placeCow(){cow.style.left=innerWidth*.04+cowP*(innerWidt
 
 /* ---------- fines ---------- */
 const ch=$('challan');let chT=0;
-function challan(why,amt,note){if(RD.playing)return;S.fines+=amt;S.challans++;ch.innerHTML=`<button aria-label="Dismiss">×</button><b>E-CHALLAN</b><span>Portfolio Traffic Police</span><dl><dt>Vehicle</dt><dd>AP 31 SQL 1</dd><dt>Offence</dt><dd>${why}</dd><dt>Fine</dt><dd>₹${amt}</dd></dl><p>${note}</p><i>ADDED TO FARE</i>`;ch.classList.add('on');fx('whistle');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),innerWidth<760?3800:5000);RD.paint()}
+function challan(why,amt,note){if(RD.playing)return;S.fines+=amt;S.challans++;const r=tt.getBoundingClientRect();ch.classList.toggle('l',r.left+r.width/2>innerWidth/2);ch.innerHTML=`<button aria-label="Dismiss">×</button><div><b>E-CHALLAN</b><span>${why}</span><p>${note}</p></div><div><div class="amt">₹${amt}</div><i>ADDED TO FARE</i></div>`;ch.classList.add('on');fx('whistle');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),innerWidth<760?3800:5000);RD.paint()}
 ch.addEventListener('click',()=>ch.classList.remove('on'));
 let hk=0,last=0,shots=0;
 function gridlock(){sayTT('Oh no. You woke everyone up.',4200);fx('jam');setTimeout(()=>fx('jam'),1900);['truck','taxi','scooter','bus','taxi','scooter'].forEach((k,i)=>setTimeout(()=>send(k,i%2,.8),i*220));$('road').classList.add('shake');setTimeout(()=>$('road').classList.remove('shake'),3600);setTimeout(()=>challan('Honking for sport',500,'Ten honks. The cow has filed a complaint.'),3400)}

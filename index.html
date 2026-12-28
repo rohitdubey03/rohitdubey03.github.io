@@ -28,10 +28,16 @@ em.s{font:italic 400 1.08em "Instrument Serif",Georgia,serif;color:var(--acc);le
 a{color:inherit}img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.scene{min-height:100svh;padding:96px max(5vw,16px) calc(var(--g) + clamp(70px,12vw,170px));position:relative;z-index:2;display:flex;align-items:center}
+.scene{min-height:100svh;padding:96px max(5vw,16px) calc(var(--g) + clamp(56px,6vw,84px));position:relative;z-index:2;display:flex;align-items:center}
 .wrap{max-width:1240px;margin:0 auto;width:100%}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+/* a stop with a photo: heading on top, then text, photo and the evidence side by side */
+.trio{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,20vw,270px) minmax(0,1.12fr);gap:26px clamp(28px,3.4vw,52px);align-items:center}
+.trio>.hd3{grid-column:1/-1}.trio>.hd3 h2{margin:0}.trio .p:first-child{margin-top:0}.trio>.pol{margin:0;width:100%}
+@media(max-width:1040px){.trio{grid-template-columns:minmax(0,1fr) clamp(190px,30vw,250px)}.trio>:last-child{grid-column:1/-1}}
+@media(max-width:620px){.trio{grid-template-columns:minmax(0,1fr)}.trio>.pol{width:min(270px,78%);margin:6px auto 10px}}
+.p,.pol p{text-wrap:pretty}h2,h3{text-wrap:balance}
 .p{font-size:clamp(16px,1.4vw,18px);max-width:54ch;margin:18px 0 0}
 mark{background:var(--acc);color:var(--dark);padding:0 6px;border-radius:6px}
 .stop{display:inline-block;font:700 14px/1.2 Inter,sans-serif;background:#0b7a43;color:#fff;border-radius:9px;padding:9px 14px;margin-bottom:16px;box-shadow:0 0 0 2px #0b7a43,inset 0 0 0 2px #fff}
@@ -170,23 +176,24 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 .veh img,#cow img{display:block;width:100%;height:100%;object-fit:contain}
 #lane{position:absolute;inset:0;pointer-events:none}
 #signs{position:fixed;left:0;right:0;bottom:calc(var(--g) - 10px);height:0;z-index:1;pointer-events:none}
-.sign{position:absolute;left:0;bottom:0;width:clamp(66px,8.6vw,118px);border:0;background:none;padding:0;pointer-events:auto;visibility:hidden}
+.sign{position:absolute;left:0;bottom:0;width:clamp(60px,6.4vw,92px);border:0;background:none;padding:0;pointer-events:auto;visibility:hidden}
 .sign svg{display:block;width:100%;height:auto;transform-origin:50% 100%}
 #cow{position:absolute;bottom:20px;width:clamp(76px,9.6vw,138px);border:0;background:none;padding:0;z-index:2}
 #road.shake{animation:shk .12s linear infinite}@keyframes shk{50%{transform:translate(3px,-3px)}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:55}
-#challan{position:fixed;right:max(4vw,14px);top:84px;width:min(290px,calc(100vw - 28px));z-index:39;background:#fff7d6;color:var(--dark);border:3px solid var(--dark);box-shadow:7px 7px 0 var(--dark);padding:16px 18px;font:600 14px/1.5 "JetBrains Mono",monospace;transform:translateX(120%) rotate(8deg);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),visibility .45s}
-#challan.on{transform:rotate(2deg);visibility:visible}
-#challan button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font-size:20px}
-#challan b,#challan span{display:block}#challan b{font:800 20px Unbounded,sans-serif}
-#challan dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:10px 0;padding:8px 0;border-block:2px dashed #0e102655}#challan dd{margin:0;text-align:right}
-#challan p{margin:0}#challan i{display:inline-block;margin-top:10px;font:800 15px Inter,sans-serif;color:#d0202a;border:3px solid #d0202a;border-radius:6px;padding:2px 8px;transform:rotate(-5deg)}
+/* the fine is a slim ticket on the road, on the side the rickshaw is not, so it never covers the page */
+#challan{position:fixed;right:max(3vw,10px);bottom:20px;width:min(470px,46vw);max-height:calc(var(--g) - 26px);z-index:39;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;background:#fff7d6;color:var(--dark);border:3px solid var(--dark);box-shadow:5px 5px 0 var(--dark);padding:9px 40px 9px 16px;font:600 13px/1.35 "JetBrains Mono",monospace;transform:translateY(170%) rotate(4deg);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),visibility .45s}
+#challan.l{right:auto;left:max(3vw,10px)}#challan.on{transform:rotate(-1deg);visibility:visible}
+#challan button{position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:none;font-size:20px}
+#challan b,#challan span{display:block}#challan b{font:800 17px/1.2 Unbounded,sans-serif}#challan p{margin:3px 0 0;font-weight:400}
+#challan .amt{font:800 26px/1 Unbounded,sans-serif;text-align:center}
+#challan i{display:block;margin-top:7px;font:800 12px Inter,sans-serif;color:#d0202a;border:2px solid #d0202a;border-radius:5px;padding:1px 6px;transform:rotate(-4deg)}
 .game{position:relative;border:4px solid var(--dark);border-radius:22px;overflow:hidden;box-shadow:9px 9px 0 var(--dark);background:#0a0e33;margin-top:26px}
 .game canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
 .game .mid{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:19px;padding:14px 28px;background:var(--gold)}
 .game .mid:active{transform:translate(-50%,-50%) scale(.95)}.game [hidden]{display:none}
 .game .cor{position:absolute;right:12px;bottom:12px;background:var(--gold)}
-.game #matchX{right:auto;left:12px}@media(max-width:760px){#matchX span{display:none}#matchX::before{content:"✕"}#challan{top:auto;bottom:calc(var(--g) + 10px);padding:10px 14px;font-size:13px}#challan dl{margin:6px 0;padding:4px 0}#challan p{display:none}#challan i{margin-top:0}#challan b{font-size:16px}}
+.game #matchX{right:auto;left:12px}@media(max-width:760px){#matchX span{display:none}#matchX::before{content:"✕"}#challan{width:min(228px,60vw);bottom:18px;padding:6px 30px 6px 10px;font-size:12px;gap:0 8px}#challan p,#challan i{display:none}#challan b{font-size:13px}#challan .amt{font-size:18px}#challan button{width:32px}}
 .say{font-weight:700;min-height:52px;margin:14px 0 0;font-size:17px;max-width:70ch}
 #stad{height:clamp(400px,46vw,580px)}
 .puff{position:fixed;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.35;z-index:21;pointer-events:none}
@@ -212,7 +219,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #home .stks>*{position:absolute}
 .pol{background:#fff;color:var(--dark);padding:10px 10px 12px;border:3px solid var(--dark);box-shadow:7px 7px 0 var(--dark);border-radius:6px;rotate:var(--r,3deg);touch-action:pan-y;cursor:grab;user-select:none}
 .pol img{aspect-ratio:4/5;object-fit:cover;width:100%;pointer-events:none}
-.pol img[src*=hills]{object-position:88% 50%}.pol img[src*=coffee]{object-position:50% 78%}
+.pol img[src*=pizza]{filter:brightness(1.28) contrast(.95)}.pol img[src*=hills]{object-position:88% 50%}.pol img[src*=coffee]{object-position:50% 78%}
 .pol p{font:600 21px/1.1 Caveat,cursive;margin:8px 2px 0;text-align:center}
 #home h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.03em}
 #home h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,1.5,.4,1) both}
@@ -264,13 +271,16 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #amazon .gmv small{display:block;font:600 14px Inter,sans-serif}
 </style>
 <section class="scene" id="amazon" data-bg="#ffb81c" data-ink="#0e1026" data-acc="#2438ff" data-say="Next stop: Amazon. Loading the first crate.">
-  <div class="wrap two">
-    <div>
+  <div class="wrap trio">
+    <div class="hd3">
       <div class="stop">stop 2 · Amazon · 2022 to 2024</div>
       <h2>The <em class="s">money finder.</em></h2>
+    </div>
+    <div>
       <p class="p">As a Business Analyst I tracked why sellers were abandoning listings, fixed the catalog friction and <mark style="color:#fff">recovered $1.2M in GMV</mark>. I also built the logic that attributes sales across business units for a 5M+ product catalog, and ran 10+ QuickSight dashboards.</p>
       <p class="p">On the side, I mentored 10+ analysts at Enki Labs. 60% of them landed full-time analytics jobs.</p>
     </div>
+    <figure class="pol" style="--r:-3deg"><img src="img/pizza.webp" alt="Rohit by the window of a pizza restaurant" loading="lazy" draggable="false"><p>Phuket. A ranked pizza place, obviously.</p></figure>
     <div><div class="cat" id="cat" aria-hidden="true"></div><div class="gmv"><span id="gmv">$0.00M</span><small id="gmvS">Broken listings make no money. Fixing the catalog, one by one.</small></div></div>
   </div>
 </section>
@@ -281,18 +291,20 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #linkby .lane div{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
 #linkby .trk{height:22px;background:#eef0f7;border-radius:99px;overflow:hidden;border:2px solid var(--dark)}
 #linkby .trk i{display:block;height:100%;width:0;border-radius:99px}
-.lk{display:flex;align-items:center;gap:30px;margin-top:28px}.lk .pol{flex:0 0 clamp(150px,17vw,210px)}.lk .pol img{min-width:0}.lk .row3{margin:0;flex-direction:column;align-items:flex-start}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips span{border:2px solid var(--dark);border-radius:99px;padding:4px 12px;font:600 13px "JetBrains Mono",monospace;background:#fff}
 </style>
 <section class="scene" id="linkby" data-bg="#8ff0c4" data-ink="#0e1026" data-acc="#2438ff" data-say="Linkby. One analyst, a whole company.">
-  <div class="wrap two">
-    <div>
+  <div class="wrap trio">
+    <div class="hd3">
       <div class="stop">stop 3 · Linkby · 2024 to 2026</div>
       <h2>The <em class="s">one-man data team.</em></h2>
-      <p class="p">As Lead Product Analyst at a Series A ad-tech company I was the only analyst, reporting to the CEO across three continents. I built an <mark style="color:#fff">agentic fraud pipeline on the Claude API</mark> that covers 300+ campaigns and protects $500K+ of ad spend. I moved the company off spreadsheets onto Postgres and dbt, and built the KPI pack behind an <b>8-figure VC raise</b>.</p>
-      <div class="lk"><figure class="pol" style="margin:0;--r:-4deg"><img src="img/hills.webp" alt="Rohit looking over his shoulder at a hillside town in the mountains" loading="lazy" draggable="false"><p>Ignoring a perfectly good view to check one more thing.</p></figure><div class="row3"><span class="stk" style="--c:#fff;--r:-3deg"><b>8-figure</b>raise, my KPI pack</span><span class="stk" style="--c:var(--gold);--r:4deg;--d:-2s"><b>+18%</b>lead conversion QoQ</span></div></div>
     </div>
+    <div>
+      <p class="p">As Lead Product Analyst at a Series A ad-tech company I was the only analyst, reporting to the CEO across three continents. I built an <mark style="color:#fff">agentic fraud pipeline on the Claude API</mark> that covers 300+ campaigns and protects $500K+ of ad spend. I moved the company off spreadsheets onto Postgres and dbt, and built the KPI pack behind an <b>8-figure VC raise</b>.</p>
+      <div class="row3"><span class="stk" style="--c:#fff;--r:-3deg"><b>8-figure</b>raise, my KPI pack</span><span class="stk" style="--c:var(--gold);--r:4deg;--d:-2s"><b>+18%</b>lead conversion QoQ</span></div>
+    </div>
+    <figure class="pol" style="--r:3deg"><img src="img/hills.webp" alt="Rohit looking over his shoulder at a hillside town in the mountains" loading="lazy" draggable="false"><p>Ignoring a perfectly good view to check one more thing.</p></figure>
     <div class="race" id="race">
       <h3 style="font-size:20px">Fraud review, per campaign</h3>
       <div class="lane"><div><span>Before</span><span>~3 hours</span></div><div class="trk"><i style="background:var(--coral)" data-w="100"></i></div></div>
@@ -306,11 +318,11 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 </section>
 
 <style>
-#lab .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:16px;margin-bottom:26px}
+#lab .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
 #lab .ctl{display:flex;gap:8px;align-items:center}
 #lab .ctl button{width:46px;height:46px;border-radius:50%;border:3px solid var(--dark);background:#fff;font-weight:800;color:var(--dark)}
 #lab .ctl button.on{background:var(--dark);color:#fff}
-.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:none}
+.car{--e:max(5vw,16px,calc((100vw - 1240px)/2));margin-inline:calc((100% - 100vw)/2);padding-inline:var(--e)!important;scroll-padding-inline:var(--e);display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(560px,86%);scroll-snap-align:start;background:var(--c);color:var(--dark);border:3px solid var(--dark);border-radius:26px;box-shadow:8px 8px 0 var(--dark);padding:24px;display:flex;flex-direction:column;gap:12px}
 .card .tp{display:flex;justify-content:space-between;gap:12px}
@@ -327,8 +339,9 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 .grid9{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:auto}
 .grid9 i{aspect-ratio:2.4/1;border-radius:3px;background:#ffffff1f;transition:background .4s}
 .grid9 i.on{background:var(--mint)}
-#lab .lr{display:flex;flex-direction:column;align-items:center;gap:22px}#lab .lr .pol{width:150px}#lab .lr .pol p{font-size:18px}
-@media(max-width:760px){#lab .lr{align-items:flex-start}}
+@media(max-width:760px){#lab .lr{width:100%}#lab .lr .pol{margin:0 auto!important}}
+#lab .top>div:first-child{flex:1 1 420px;min-width:0}#lab .lr .pol{width:clamp(230px,22vw,290px);margin-right:3vw!important}
+.card .tags{margin-top:auto}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
 @media(max-width:760px){.minis{grid-template-columns:minmax(0,1fr)}}
 .minis div{background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:18px;padding:16px 20px;box-shadow:5px 5px 0 var(--dark)}
@@ -337,8 +350,8 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 <section class="scene" id="lab" data-bg="#d9ccff" data-ink="#0e1026" data-acc="#ff3d6e" data-say="The lab. Passengers, hop in!">
   <div class="wrap">
     <div class="top">
-      <div><div class="stop">stop 4 · after hours · 2026</div><h2>The <em class="s">builder.</em></h2><p class="p" style="max-width:60ch">Every one of these started as a problem I had on a Tuesday. Free, mostly in Chrome, and the mascots are there because software should look back at you. Poke them, then watch them climb into the rickshaw.</p></div>
-      <div class="lr"><figure class="pol" style="margin:0;--r:4deg"><img src="img/billboard.webp" alt="Rohit on a busy city street in front of a giant screen showing an orange cartoon bird" loading="lazy" draggable="false"><p>That bird has better engagement than most dashboards.</p></figure><div class="ctl" id="ctl"></div></div>
+      <div><div class="stop">stop 4 · after hours · 2026</div><h2>The <em class="s">builder.</em></h2><p class="p" style="max-width:60ch">Every one of these started as a problem I had on a Tuesday. Free, mostly in Chrome, and the mascots are there because software should look back at you. Poke them, then watch them climb into the rickshaw.</p><div class="ctl" id="ctl" style="margin-top:26px"></div></div>
+      <div class="lr"><figure class="pol" style="margin:0;--r:4deg"><img src="img/billboard.webp" alt="Rohit on a busy city street in front of a giant screen showing an orange cartoon bird" loading="lazy" draggable="false"><p>That bird has better engagement than most dashboards.</p></figure></div>
     </div>
     <div class="car" id="car"></div>
     <div class="minis">
@@ -404,6 +417,8 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
   </div>
 </section>
 <style>
+#query .duo{grid-template-columns:clamp(230px,24vw,310px) minmax(0,1fr)}#query .hd3 .p{max-width:70ch}
+@media(max-width:1040px){#query .duo>:last-child{grid-column:auto}}@media(max-width:760px){#query .duo{grid-template-columns:minmax(0,1fr)}}
 #query .con{background:#0b0d22;color:#e8eaff;border:3px solid #fff;border-radius:20px;box-shadow:10px 10px 0 var(--mint);font:14px/1.55 "JetBrains Mono",monospace;overflow:hidden}
 .con .bar{display:flex;gap:7px;align-items:center;padding:12px 14px;background:#151837}
 .con .bar i{width:11px;height:11px;border-radius:50%;background:#ff6b5e}.con .bar i:nth-child(2){background:#ffb81c}.con .bar i:nth-child(3){background:#8ff0c4}
@@ -421,17 +436,17 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #qin{flex:1;background:transparent;border:0;color:#fff;font:16px "JetBrains Mono",monospace;padding:12px 10px;outline:none}
 .con form button{background:var(--mint);color:#0b0d22;border:0;padding:0 18px;font-weight:700}
 #qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-#qchips button{background:#ffffff14;color:#fff;border:1.5px solid #ffffff55;border-radius:99px;padding:8px 14px;font:13px "JetBrains Mono",monospace;min-height:42px;transition:transform .2s,background .2s}
+#qchips button{background:#262b55;color:#fff;border:1.5px solid #ffffff55;border-radius:99px;padding:8px 14px;font:13px "JetBrains Mono",monospace;min-height:42px;transition:transform .2s,background .2s}
 #qchips button:hover{background:#ffffff2a;transform:translateY(-2px) rotate(-2deg)}
 </style>
 <section class="scene" id="query" data-bg="#151837" data-ink="#ffffff" data-acc="#8ff0c4" data-say="Still curious? Ask the database.">
-  <div class="wrap two">
-    <div>
+  <div class="wrap trio duo">
+    <div class="hd3">
       <div class="stop">rest stop · rohit.db</div>
       <h2>Still curious? <em class="s">Query me.</em></h2>
       <p class="p">Type a question in SQL, or something close enough. The database is small, opinionated and does not take kindly to <code>drop table</code>.</p>
-      <figure class="pol" style="margin:0;--r:-4deg;width:200px;margin-top:28px"><img src="img/beach.webp" alt="Rohit taking a selfie on a beach with green water and cliffs behind" loading="lazy" draggable="false"><p>Out of office. Mentally, at least.</p></figure>
     </div>
+    <figure class="pol" style="--r:-3deg"><img src="img/beach.webp" alt="Rohit taking a selfie on a beach with green water and cliffs behind" loading="lazy" draggable="false"><p>Out of office. Mentally, at least.</p></figure>
     <div>
       <div class="con" role="region" aria-label="Ask Rohit console">
         <div class="bar"><i></i><i></i><i></i><b>rohit.db · ask me anything</b></div>
@@ -445,7 +460,6 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 
 <style>
 #contact .port{position:relative;border:4px solid #fff;border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--gold);rotate:-2deg;aspect-ratio:4/5;max-width:420px;margin-left:auto}
-#contact .ports{position:relative;padding-bottom:70px}#contact .ports .pol{position:absolute;left:0;bottom:0;width:clamp(140px,15vw,190px)}
 #contact .port img{width:100%;height:100%;object-fit:cover}
 #contact ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
 #contact li a,#contact li button{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:99px;padding:10px 18px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--dark);min-height:48px;transition:transform .2s}
@@ -473,7 +487,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
         <li style="display:flex;flex-wrap:wrap;gap:12px"><button id="copy">Copy email</button><a href="https://www.linkedin.com/in/rohitdubey1999/">LinkedIn ↗</a><a href="https://github.com/rohitdubey03">GitHub ↗</a><a href="https://cleansheets.club/">cleansheets ↗</a></li>
       </ul>
     </div>
-    <div class="ports"><div class="port"><img src="img/night.webp" alt="Rohit standing on a neon-lit street in Bangkok at night"></div><figure class="pol" style="margin:0;--r:5deg"><img src="img/pizza.webp" alt="Rohit by the window of a pizza restaurant" loading="lazy" draggable="false"><p>Phuket. A ranked pizza place, obviously.</p></figure></div>
+    <div class="port"><img src="img/night.webp" alt="Rohit standing on a neon-lit street in Bangkok at night"></div>
   </div>
 </section>
 
@@ -576,9 +590,9 @@ cards.push(`<article class="card" style="--c:#0e1026;color:#fff"><div class="tp"
 const car=$('car');car.innerHTML=cards.join('');
 $('g9').innerHTML='<i></i>'.repeat(36);
 $('ctl').innerHTML='<button aria-label="Previous" data-d="-1">←</button>'+[1,2,3,4,5].map(n=>`<button data-n="${n-1}" aria-label="Project ${n}">${n}</button>`).join('')+'<button aria-label="Next" data-d="1">→</button>';
-const go=i=>{const c=car.children[Math.max(0,Math.min(4,i))];car.scrollTo({left:c.offsetLeft-car.offsetLeft,behavior:calm?'auto':'smooth'})};
-const cur=()=>Math.round(car.scrollLeft/(car.children[1].offsetLeft-car.children[0].offsetLeft));
-$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.n!==undefined?+b.dataset.n:cur()+ +b.dataset.d)});
+const go=i=>{const c=car.children[Math.max(0,Math.min(4,i))];car.scrollTo({left:c.offsetLeft-car.children[0].offsetLeft,behavior:calm?'auto':'smooth'})};
+const stp=()=>car.children[1].offsetLeft-car.children[0].offsetLeft,mxs=()=>car.scrollWidth-car.clientWidth,cur=()=>car.scrollLeft>mxs()-4?4:Math.round(car.scrollLeft/stp());
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.n!==undefined?+b.dataset.n:+b.dataset.d<0?Math.min(cur()-1,Math.ceil(mxs()/stp()-.02)-1):cur()+1)});
 const mark=()=>{const c=cur();$('ctl').querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===c))};car.addEventListener('scroll',mark,{passive:true});mark();
 car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});car.tabIndex=0;
 const g9=[...document.querySelectorAll('#g9 i')];if(!calm)setInterval(()=>g9[Math.random()*36|0].classList.toggle('on'),200);else g9.forEach((c,i)=>i%3||c.classList.add('on'));
@@ -633,8 +647,8 @@ const cv=$('air'),cx=cv.getContext('2d');let bits=[],aK='',dpr=1,aRun=0;
 /* kind: glyphs, fall speed, sway, size, alpha */
 const AIR={home:{g:['+','%','#','$'],v:-.25,w:.4,z:22,a:.22,n:18},uber:{rain:1,v:9,n:60,a:.28},amazon:{box:['#2438ff','#ff6b5e','#fff'],v:.9,w:.5,z:16,a:.6,n:12},linkby:{g:['0','1','∑','⨝'],v:.7,w:.2,z:20,a:.25,n:22},lab:{g:['★','✦','♥','♪'],v:-.4,w:.7,z:22,a:.4,n:18},football:{box:['#fff','#c6f432','#ffb81c'],v:1.3,w:1.2,z:8,a:.55,n:26},query:{dot:'#8ff0c4',v:-.15,w:1.1,z:3,a:.8,n:26},contact:{box:['#ffb81c','#8ff0c4','#ff6b5e','#fff'],v:1,w:1.4,z:9,a:.6,n:26},bts:{g:['∫','{ }','π','01'],v:-.2,w:.3,z:22,a:.18,n:12}};
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
-function air(k){if(k===aK)return;aK=k;const A=AIR[k],n=Math.ceil(A.n*(innerWidth<700?.55:1));bits=Array.from({length:n},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.6+Math.random()*.8,p:Math.random()*6.3,i}));if(!calm&&!aRun){aRun=1;requestAnimationFrame(wind)}else if(calm)wind(0)}
-function wind(t){const A=AIR[aK],W=innerWidth,H=innerHeight;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.globalAlpha=A.a;cx.textAlign='center';const ink=curS?curS.dataset.ink:'#fff';
+function air(k){if(k===aK)return;aK=k;const A=AIR[k],n=Math.ceil(A.n*(innerWidth<700?.35:.6));bits=Array.from({length:n},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.6+Math.random()*.8,p:Math.random()*6.3,i}));if(!calm&&!aRun){aRun=1;requestAnimationFrame(wind)}else if(calm)wind(0)}
+function wind(t){const A=AIR[aK],W=innerWidth,H=innerHeight;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.globalAlpha=A.a*.75;cx.textAlign='center';const ink=curS?curS.dataset.ink:'#fff';
  for(const b of bits){b.y+=A.v*b.s;b.x+=Math.sin(t/900+b.p)*(A.w||0)-vel*.05*b.s;if(b.y>H+30)b.y=-30;if(b.y<-30)b.y=H+30;if(b.x>W+30)b.x=-30;if(b.x<-30)b.x=W+30;
   if(A.rain){cx.strokeStyle='#8fa0ff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-3-vel*.2,b.y+16*b.s);cx.stroke()}
   else if(A.dot){cx.globalAlpha=A.a*(.4+.6*Math.abs(Math.sin(t/700+b.p)));cx.fillStyle=A.dot;cx.beginPath();cx.arc(b.x,b.y,A.z*b.s,0,7);cx.fill()}
