@@ -35,7 +35,6 @@ amazon:[[rnd(['404','PAGES'],1),'No broken listings past this point.'],[yel(['LO
 linkby:[[rnd(['30','MIN']),'Fraud review speed limit. It used to be 3 hours.'],[blu(['ONE ANALYST','WORKING']),'All of them. That is all of them.']],
 lab:[[tri('GHOSTS','CROSSING'),'hunch says hi.'],[blu(['FROG','PARKING']),'ahem. That spot is taken.']],
 football:[[rnd(['PARKING','THE BUS'],1),'We attack here.'],[blu(['STADIUM','0.2 KM']),'You can already hear it.']],
-ooo:[[blu(['U-TURN','ALLOWED']),'Missed your exit? Good.'],[yel(['CHAI','500 M']),'The only sign that matters.']],
 query:[[oct(['STOP;','DROP TABLE']),'Please do not.'],[tri('JOIN','AHEAD'),'LEFT JOIN only.']],
 contact:[[yel(['HIRING','ZONE']),'No stopping. Except to email.'],[blu(['PHIR','MILENGE']),'Means: see you again.']],
 bts:[[tri('FOSSILS',''),'College code. Do not touch.']]};

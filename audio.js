@@ -17,7 +17,6 @@ const MOOD={
  linkby:{ch:SUN,tn:TUNE,k:1,s:1,h:1.2,c:.8,b:1.1,l:'pluck',cut:5000,up:2},
  lab:{ch:SUN,tn:TUNE,k:1,s:1,h:1,c:.4,b:1,l:'chip',cut:7000},
  football:{ch:SUN,tn:TUNE,k:1.2,s:1,h:.4,c:.8,b:1,l:'brass',cut:4200,stomp:1},
- ooo:{ch:SUN,tn:TUNE,k:.5,s:0,h:.5,c:1.1,b:.8,l:'marimba',cut:2600},
  query:{ch:SLY,tn:SNEAK,k:.6,s:.5,h:.5,c:.9,b:.9,l:'chip',cut:1500},
  contact:{ch:SUN,tn:TUNE,k:1.1,s:1.1,h:1.1,c:1,b:1,l:'bell',cut:7000},
  bts:{ch:SUN,tn:TUNE,k:0,s:0,h:.3,c:1,b:.6,l:'marimba',cut:1800}};
