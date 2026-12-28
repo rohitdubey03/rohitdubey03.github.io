@@ -1,112 +1,788 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Dubey</title>
+<meta name="description" content="Rohit Dubey is an analytics engineer and product analyst (Uber, Amazon, Linkby). Take the rickshaw through his work, side projects and a penalty shootout.">
+<link rel="canonical" href="https://rohitdubey03.github.io/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rohit Dubey">
+<meta property="og:description" content="Rohit Dubey is an analytics engineer and product analyst (Uber, Amazon, Linkby). Take the rickshaw through his work, side projects and a penalty shootout.">
+<meta property="og:url" content="https://rohitdubey03.github.io/">
+<meta property="og:image" content="https://rohitdubey03.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#2438ff;--ink:#fff;--acc:#8ff0c4;--dark:#0e1026;--mint:#8ff0c4;--gold:#ffb81c;--coral:#ff6b5e;--lime:#c6f432;--cob:#2438ff;--lilac:#d9ccff;--pink:#ffc2d4;--g:clamp(84px,8.4vw,104px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}html.gated{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s ease,color .5s ease}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.02;margin:0;font-weight:800}
+h2{font-size:clamp(34px,5vw,66px);letter-spacing:-.02em}
+em.s{font:italic 400 1.08em "Instrument Serif",Georgia,serif;color:var(--acc);letter-spacing:0}
+a{color:inherit}img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.scene{min-height:100svh;padding:96px max(5vw,16px) calc(var(--g) + clamp(56px,10vw,130px));position:relative;z-index:2;display:flex;align-items:center}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.p{font-size:clamp(16px,1.4vw,18px);max-width:54ch;margin:18px 0 0}
+mark{background:var(--acc);color:var(--dark);padding:0 6px;border-radius:6px}
+.stop{display:inline-block;font:700 14px/1.2 Inter,sans-serif;background:#0b7a43;color:#fff;border-radius:9px;padding:9px 14px;margin-bottom:16px;box-shadow:0 0 0 2px #0b7a43,inset 0 0 0 2px #fff}
+.stk{display:inline-block;background:var(--c,#fff);color:var(--dark);border:3px solid var(--dark);border-radius:16px;padding:10px 16px;box-shadow:6px 6px 0 var(--dark);rotate:var(--r,-3deg);font-weight:600;line-height:1.15;touch-action:pan-y;cursor:grab;user-select:none;animation:fl 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.stk b{display:block;font:800 clamp(22px,2.6vw,34px) Unbounded,sans-serif}
+.stk:active{cursor:grabbing}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-<html>
-	<head>
-		<title>Rohit Dubey's Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="image" property="og:image" content="images/preview.png">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<style>
+.flag{position:fixed;left:0;right:0;height:12px;z-index:25;background:repeating-linear-gradient(90deg,var(--coral) 0 20px,var(--gold) 20px 40px,var(--pink) 40px 60px,var(--dark) 60px 80px,var(--mint) 80px 100px,transparent 100px 120px);pointer-events:none}
+.flag.t{top:0}.flag.b{bottom:0}
+nav{position:fixed;top:22px;right:max(4vw,14px);left:max(4vw,14px);z-index:24;display:flex;gap:8px;align-items:center;pointer-events:none}
+nav>*{pointer-events:auto;flex:none}
+nav .logo{font:800 16px Unbounded,sans-serif;text-decoration:none;background:var(--dark);color:#fff;border:2px solid #fff3;border-radius:99px;padding:10px 16px}
+nav .logo span{color:var(--mint)}
+#meter{margin-right:auto;background:#170a0a;color:#ff5a4d;border:2px solid #fff3;border-radius:10px;padding:5px 10px;font:600 17px/1.1 "JetBrains Mono",monospace;text-shadow:0 0 8px #ff3b30aa;font-variant-numeric:tabular-nums}
+#meter small{display:block;font:600 13px/1 Inter,sans-serif;color:#ffb0a8;text-shadow:none}
+nav a.pill,nav button{background:var(--dark);color:#fff;border:2px solid #fff3;border-radius:99px;padding:9px 16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .2s}
+nav #auto{background:#fff;color:var(--dark);border-color:var(--dark)}
+nav #auto[aria-pressed=true]{background:var(--coral)}
+nav #hurry{background:var(--gold);color:var(--dark);border-color:var(--dark)}
+nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
+#snd i{display:block;width:4px;height:16px;border-radius:2px;background:var(--mint);transform:scaleY(.25);transform-origin:bottom}
+#snd span:first-child{display:flex;gap:3px;align-items:flex-end}
+#snd.on i{animation:eq .55s ease-in-out infinite alternate}#snd.on i:nth-child(2){animation-delay:-.3s}#snd.on i:nth-child(3){animation-delay:-.15s}
+@keyframes eq{to{transform:scaleY(1)}}
+.nr{display:none}@media(max-width:760px){.nr{display:inline}nav{gap:6px}nav a.pill,nav .wd,nav .logo b{display:none}nav .logo{padding:10px 12px}nav button{padding:9px 13px}}
+</style>
+<div class="flag t"></div><div class="flag b"></div>
+<nav>
+  <a class="logo" href="#home" aria-label="Rohit Dubey, back to start">rohit<span>.</span><b>dubey</b></a>
+  <div id="meter" title="Your fare so far"><small>fare</small><span id="fare">₹30.00</span></div>
+  <button id="auto" aria-pressed="false" aria-label="Drive me: scroll the page for me"><span id="autoI">▶</span><span class="wd" id="autoW">Drive me</span></button>
+  <button id="snd" aria-pressed="false" aria-label="Music and sounds"><span><i></i><i></i><i></i></span><span class="wd" id="sndW">Music</span></button>
+  <a class="pill" href="#contact">Contact</a>
+  <button id="hurry" aria-expanded="false" aria-controls="tldr"><span class="wd">In a hurry?</span><span class="nr">TL;DR</span></button>
+</nav>
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+<style>
+#tldr{position:fixed;right:16px;top:84px;z-index:40;width:min(430px,calc(100vw - 32px));background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:22px;padding:22px 24px;box-shadow:8px 8px 0 var(--dark);transform:translateY(-20px) scale(.9);opacity:0;visibility:hidden;transition:.35s cubic-bezier(.2,1.5,.4,1)}
+#tldr.on{transform:none;opacity:1;visibility:visible}
+#tldr h3{font-size:20px;margin-bottom:10px}
+#tldr ul{margin:0 0 14px;padding-left:18px}#tldr li{margin:4px 0}
+#tldr .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:22px}
+#tldr a{display:inline-block;background:var(--gold);border:2px solid var(--dark);border-radius:99px;padding:9px 16px;font-weight:700;text-decoration:none}
+</style>
+<aside id="tldr" aria-label="Ten second summary">
+  <button class="x" id="tldrX" aria-label="Close">×</button>
+  <h3>The 10-second version</h3>
+  <ul>
+    <li>Analytics engineer and product analyst, 5+ years.</li>
+    <li>$15M+ a year in fraud savings at Uber. $1.2M GMV recovered at Amazon. Sole analyst at Linkby, reporting to the CEO.</li>
+    <li>SQL, dbt, Python and production LLM pipelines.</li>
+    <li>Builds his own products: psst, ahem, tada, hunch, cleansheets.</li>
+    <li>Open to remote or visa-sponsored roles. Can start now.</li>
+  </ul>
+  <a href="#contact">Get in touch</a>
+</aside>
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>MY PORTFOLIO</h1>
-						<p>Computer Science Student</p>
-						<p>A showcase of my Projects and abilities. </p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+<style>
+#gate{position:fixed;inset:0;z-index:60;background:#fffbe9;color:var(--dark);display:flex;align-items:center;justify-content:center;padding:40px max(5vw,16px);background-image:radial-gradient(#ffb0c8 1.6px,transparent 1.7px);background-size:26px 26px;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#gate.go{transform:translateY(-105%)}
+#gate .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;max-width:1100px;width:100%}
+@media(max-width:760px){#gate .in{grid-template-columns:minmax(0,1fr)}}
+#gate h1{font-size:clamp(40px,6vw,76px);color:var(--cob);text-shadow:4px 4px 0 var(--coral)}
+#gate p{font-size:18px;margin:14px 0}
+#gate code{font:600 17px "JetBrains Mono",monospace;background:var(--dark);color:var(--mint);padding:4px 10px;border-radius:8px}
+#gate .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#hold,#skip{position:relative;overflow:hidden;border:3px solid var(--dark);border-radius:99px;padding:16px 28px;font-weight:800;font-size:17px;min-height:56px;box-shadow:5px 5px 0 var(--dark);background:var(--cob);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#skip{background:#fff;color:var(--dark)}
+#hold i{position:absolute;inset:0;width:0;background:var(--mint);mix-blend-mode:normal;z-index:0}
+#hold span{position:relative;z-index:1}
+#gmsg{font:600 15px "JetBrains Mono",monospace;min-height:24px;color:var(--cob)}
+#gate .hd{display:grid;place-items:center}
+.fig{position:relative;height:min(640px,80svh);aspect-ratio:456/1238;transform-origin:50% 97%;animation:strut 2.6s ease-in-out infinite}
+.fig img{position:absolute;max-width:none}.fig .bd{left:0;bottom:0;width:100%;height:auto}
+.fig .hw{left:43%;top:0;width:33.3%;transform-origin:50% 94%;animation:nod 1.3s ease-in-out infinite}
+.fig .hn{transform-origin:18% 10.6%;animation:hnd .42s ease-in-out infinite alternate}
+.fig .sh{translate:14px 8px}@media(max-width:760px){.fig .sh{translate:7px 4px}}
+@keyframes hnd{from{transform:rotate(-13deg)}to{transform:rotate(12deg)}}
+.fig .in2{position:absolute;inset:0;transform:translateX(var(--mx,0));transition:transform .35s ease-out}
+@keyframes strut{0%,100%{transform:translateX(-26px) rotate(-4deg)}25%{transform:translateX(0) translateY(-9px) rotate(0)}50%{transform:translateX(26px) rotate(4deg)}75%{transform:translateX(0) translateY(-9px) rotate(0)}}
+@keyframes nod{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+@media(max-width:760px){#gate{padding-block:24px}#gate .in{gap:14px}#gate .hd{order:-1}.fig{height:min(300px,34svh)}#gate h1{font-size:38px}#gate p{margin:8px 0;font-size:16px}#gate .btns{margin-top:14px}}
+@media(max-height:560px){#gate .hd{display:none}}
+</style>
+<div id="gate" role="dialog" aria-label="Enter the site">
+  <div class="in">
+    <div>
+      <p style="font-family:'JetBrains Mono',monospace;font-weight:600;margin:0">You'll run this by the end anyway.</p>
+      <h1>Hey recruiter,</h1>
+      <p>meet your next analyst. <em class="s" style="color:var(--coral)">Probably.</em></p>
+      <p>Hold to run <code>hire rohit;</code> and get in. <b>Sound on</b>, it has a soundtrack.</p>
+      <div class="btns"><button id="hold"><i></i><span>Hold to run ▶</span></button><button id="skip">Skip</button></div>
+      <p id="gmsg" aria-live="polite"></p>
+    </div>
+    <div class="hd"><div class="fig" id="fig" role="img" aria-label="Rohit in a khaki rickshaw driver's shirt, holding chai and waving"><div class="in2"><img class="bd sh" src="img/rb-body-sh.webp" alt=""><img class="bd hn sh" src="img/rb-hand-sh.webp" alt=""><img class="hw sh" src="img/head-sh.webp" alt=""><img class="bd" src="img/rb-body.webp" alt=""><img class="bd hn" src="img/rb-hand.webp" alt=""><img class="hw" src="img/head-clean.webp" alt=""></div></div></div>
+  </div>
+</div>
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Rohit Dubey</a>
-					</header>
+<style>
+#tt{position:fixed;bottom:16px;left:4vw;z-index:22;width:clamp(122px,15vw,212px);pointer-events:none;will-change:left}
+#tt svg{width:100%;height:auto;overflow:visible;transform-origin:22% 88%;pointer-events:auto;cursor:pointer}
+#ttb{position:absolute;bottom:100%;left:34%;margin-bottom:clamp(26px,3.6vw,44px);background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:16px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:4px 4px 0 var(--dark);transition:opacity .3s}
+#ttb.off{opacity:0}
+#ttb::after{content:"";position:absolute;left:24px;top:100%;border:8px solid transparent;border-top-color:var(--dark)}
+#ttb.pop{animation:bp .4s cubic-bezier(.2,1.6,.4,1)}
+@media(max-width:600px){#ttb{white-space:normal;width:max-content;max-width:62vw;font-size:13px}}
+#ttHead{transform-box:fill-box;transform-origin:50% 95%}
+#ttb.r{left:auto;right:10%}#ttb.r::after{left:auto;right:24px}
+@keyframes bp{from{transform:scale(.5)}}
+#sky{position:fixed;left:0;right:0;bottom:calc(var(--g) - 4px);height:clamp(70px,11vw,130px);z-index:1;background:currentColor;opacity:.13;pointer-events:none;-webkit-mask-image:url(img/a-sky.webp);mask-image:url(img/a-sky.webp);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}
+#air{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#road{position:fixed;left:0;right:0;bottom:0;height:var(--g);z-index:21;background:#262a45;border-top:3px solid var(--dark);color:#fff}
+#road::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--dark) 28px 56px);border-bottom:3px solid var(--dark)}
+#dash{position:absolute;left:0;right:0;top:46%;height:5px;background:repeating-linear-gradient(90deg,var(--gold) 0 46px,transparent 46px 84px)}
+#marks{position:absolute;inset:0;z-index:3;pointer-events:none}#marks button{pointer-events:auto;position:absolute;bottom:5px;width:28px;height:44px;margin-left:-14px;border:0;background:none;padding:0;color:#fff}
+#marks button::before{content:"";position:absolute;left:7px;bottom:9px;width:12px;height:12px;border-radius:50%;background:#262a45;border:3px solid #fff;transition:transform .25s,background .25s}
+#marks button.at::before{background:var(--gold);transform:scale(1.35)}
+#marks button.was::before{background:var(--mint)}
+#marks span{position:absolute;left:50%;bottom:27px;transform:translateX(-50%);font:600 13px/1 Inter,sans-serif;white-space:nowrap;opacity:0;background:var(--dark);padding:5px 8px;border-radius:7px;pointer-events:none;transition:opacity .15s}
+#marks button:hover span,#marks button:focus-visible span{opacity:1}
+@media(max-width:760px){#marks button{pointer-events:none}#marks button::before{width:10px;height:10px;left:9px}}
+.tip{position:absolute;bottom:calc(var(--g)*.56);width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--gold);border:3px solid var(--dark);box-shadow:inset -3px -3px 0 #d98a00;animation:coin 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes coin{50%{transform:scaleX(.25)}}
+.veh{position:absolute;left:0;bottom:calc(var(--g)*.5);border:0;background:none;padding:0;pointer-events:auto;will-change:transform}
+.veh img,#cow img{display:block;width:100%;height:100%;object-fit:contain}
+#lane{position:absolute;inset:0;pointer-events:none}
+#signs{position:fixed;left:0;right:0;bottom:calc(var(--g) - 10px);height:0;z-index:1;pointer-events:none}
+.sign{position:absolute;left:0;bottom:0;width:clamp(58px,7vw,92px);border:0;background:none;padding:0;pointer-events:auto;visibility:hidden}
+.sign svg{display:block;width:100%;height:auto;transform-origin:50% 100%}
+#cow{position:absolute;bottom:20px;width:clamp(62px,7.4vw,104px);border:0;background:none;padding:0;z-index:2}
+#road.shake{animation:shk .12s linear infinite}@keyframes shk{50%{transform:translate(3px,-3px)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:55}
+#challan{position:fixed;right:max(4vw,14px);top:84px;width:min(290px,calc(100vw - 28px));z-index:39;background:#fff7d6;color:var(--dark);border:3px solid var(--dark);box-shadow:7px 7px 0 var(--dark);padding:16px 18px;font:600 14px/1.5 "JetBrains Mono",monospace;transform:translateX(120%) rotate(8deg);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),visibility .45s}
+#challan.on{transform:rotate(2deg);visibility:visible}
+#challan button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font-size:20px}
+#challan b,#challan span{display:block}#challan b{font:800 20px Unbounded,sans-serif}
+#challan dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:10px 0;padding:8px 0;border-block:2px dashed #0e102655}#challan dd{margin:0;text-align:right}
+#challan p{margin:0}#challan i{display:inline-block;margin-top:10px;font:800 15px Inter,sans-serif;color:#d0202a;border:3px solid #d0202a;border-radius:6px;padding:2px 8px;transform:rotate(-5deg)}
+.game{position:relative;border:4px solid var(--dark);border-radius:22px;overflow:hidden;box-shadow:9px 9px 0 var(--dark);background:#0a0e33;margin-top:26px}
+.game canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.game .mid{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:19px;padding:14px 28px;background:var(--gold)}
+.game .mid:active{transform:translate(-50%,-50%) scale(.95)}.game [hidden]{display:none}
+.game .cor{position:absolute;right:12px;bottom:12px;background:var(--gold)}
+.game #matchX{right:auto;left:12px}@media(max-width:760px){#matchX span{display:none}#matchX::before{content:"✕"}#challan{top:auto;bottom:calc(var(--g) + 10px);padding:10px 14px;font-size:13px}#challan dl{margin:6px 0;padding:4px 0}#challan p{display:none}#challan i{margin-top:0}#challan b{font-size:16px}}
+.say{font-weight:700;min-height:52px;margin:14px 0 0;font-size:17px;max-width:70ch}
+#rush{height:clamp(330px,40vw,470px)}#stad{height:clamp(400px,46vw,580px)}
+.puff{position:fixed;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.35;z-index:21;pointer-events:none}
+.nimbu{transform-box:fill-box;transform-origin:50% 0;animation:nim 1.4s ease-in-out infinite}@keyframes nim{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+.wh{transform-box:fill-box;transform-origin:center}
+.pass{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,1.8,.4,1)}
+.pass:not(.in){transform:scale(0) translateY(20px)}
+.btn{background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:99px;padding:10px 20px;font-weight:800;min-height:48px;box-shadow:4px 4px 0 var(--dark);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--dark)}
+.crate{transition:transform .5s cubic-bezier(.2,1.8,.4,1),opacity .3s}
+.crate:not(.in){transform:translateY(-80px);opacity:0}
+</style>
+<canvas id="air" aria-hidden="true"></canvas><div id="sky" aria-hidden="true"></div>
+<div id="signs"></div>
+<div id="flash" aria-hidden="true"></div><div id="challan" role="status"></div>
+<div id="road"><div id="dash"></div><div id="lane"></div><button id="cow" tabindex="-1" aria-hidden="true"></button><div id="tips" aria-hidden="true"></div><div id="marks" role="navigation" aria-label="Stops"></div></div>
+<div id="tt"><div id="ttb">Hop in!</div><svg viewBox="0 0 496 334" id="ttsvg" role="button" tabindex="0" aria-label="Honk the horn"></svg></div>
 
-            <!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">Overview</a></li>
-							<li><a href="IMP.html">Projects</a></li>
-							<li><a href="Resume.html">Resume</a></li>
-							<li><a href="about.html">About</a></li>
-							<li><a href="contact.html">Contact</a></li>							
-						</ul>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/rohitdubey1999/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-							<li><a href="https://www.facebook.com/rohitiscute06" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="https://github.com/rohitdubey03" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+<main>
 
-				<!-- Main -->
-					<div id="main">
+<style>
+#home .stks{position:relative;min-height:440px}
+#home .stks>*{position:absolute}
+.pol{background:#fff;color:var(--dark);padding:10px 10px 12px;border:3px solid var(--dark);box-shadow:7px 7px 0 var(--dark);border-radius:6px;rotate:var(--r,3deg);touch-action:pan-y;cursor:grab;user-select:none}
+.pol img{aspect-ratio:4/5;object-fit:cover;width:100%;pointer-events:none}
+.pol p{font:600 21px/1.1 Caveat,cursive;margin:8px 2px 0;text-align:center}
+#home h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.03em}
+#home h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes rise{from{transform:translateY(70%) rotate(8deg);opacity:0}}
+@media(hover:none){.kb{display:none}}
+.hint{font:600 14px "JetBrains Mono",monospace;opacity:.7;margin-top:24px}
+</style>
+<section class="scene" id="home" data-bg="#2438ff" data-ink="#ffffff" data-acc="#8ff0c4" data-say="My career runs on data. Hop in!">
+  <div class="wrap two">
+    <div>
+      <div class="stop">analytics engineer · product analytics · AI</div>
+      <h1 id="h1">Hi, I'm <em class="s">Rohit.</em></h1>
+      <p class="p">I ask data awkward questions until it tells the truth. Five years of finding the money in messy data at Uber, Amazon and a Series A startup. After hours, I build small products that live in your browser and have faces.</p>
+      <div class="row3"><button class="btn" id="ride" style="background:var(--gold)">▶ Drive me through it</button><button class="btn" id="honk" style="font-family:Unbounded,sans-serif;background:var(--coral)">HORN OK PLEASE</button></div>
+      <p class="hint">Scroll to drive.<span class="kb"> Hold → for the accelerator, H to honk.</span> Anything that looks like a sticker can be thrown.</p>
+    </div>
+    <div class="stks">
+      <div class="pol" style="--r:4deg;width:min(230px,50%);left:28%;top:0"><img src="img/kid.webp" alt="Rohit as a small child holding a toy car"><p>cute, no?</p></div>
+      <div class="stk" style="--c:#fff;--r:-5deg;left:0;top:0"><b>5+ years</b>of data, no regrets</div>
+      <div class="stk" style="--c:var(--gold);--r:6deg;right:0;top:210px;--d:-1s"><b>$15M+</b>saved from fraud</div>
+      <div class="stk" style="--c:var(--pink);--r:-3deg;left:0;top:290px;--d:-2s"><b>Uber</b>Amazon · Linkby</div>
+      <div class="stk" style="--c:var(--mint);--r:4deg;right:6%;top:350px;--d:-3s"><b>5</b>side projects</div>
+    </div>
+  </div>
+</section>
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									<h2><a>Featured Project</a></h2>
-									<p>Self-motivated computer science student with keen interest in coding and data science.</p>
-								</header>
-								<a href="DetectMask.html" class="image main"><img src="images/featured.jpg" alt=""></a>
-								<ul class="actions special">
-									<li><a href="DetectMask.html" class="button large">Check it out...</a></li>
-									<li><a href="IMP.html" class="button large">View all Projects</a></li>
-								</ul>
-							</article>
+<style>
+#uber .log{background:#05060f;border:3px solid #fff;border-radius:18px;box-shadow:8px 8px 0 var(--coral);font:13px/1.5 "JetBrains Mono",monospace;overflow:hidden}
+#uber .log .hd{display:flex;justify-content:space-between;padding:10px 14px;background:#151837;color:#a6abd0}
+#feed{height:300px;overflow:hidden;padding:8px 14px}
+#feed div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:5px 0;border-bottom:1px solid #1c2045;color:#cfd3ff;animation:in .35s ease-out}
+#feed{font-size:13px}#uber .ft{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;background:#151837;color:#fff;font:600 15px/1.35 Inter,sans-serif}#uber .ft .btn{flex:none}
+#wh{height:300px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#wh[hidden]{display:none}
+#wh button{border:2px solid #343a78;border-radius:12px;background:#151837;color:#fff;font:600 14px/1.3 Inter,sans-serif;padding:6px 8px;text-align:center;touch-action:manipulation}
+#wh button:not(:empty){animation:bp .25s cubic-bezier(.2,1.6,.4,1)}#wh .hit{background:var(--coral);color:var(--dark)}#wh .oops{background:var(--mint);color:var(--dark)}
+#feed .bad{color:var(--coral)}#feed .bad span:last-child{background:var(--coral);color:var(--dark);padding:0 8px;border-radius:5px;font-weight:600}
+#feed .ok span:last-child{color:var(--mint)}
+@keyframes in{from{opacity:0;transform:translateX(-12px)}}
+.row3{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+</style>
+<section class="scene" id="uber" data-bg="#0e1026" data-ink="#ffffff" data-acc="#ff6b5e" data-say="Next stop: Uber. Mind the fraudsters.">
+  <div class="wrap two">
+    <div>
+      <div class="stop">stop 1 · Uber · 2021 to 2022</div>
+      <h2>The <em class="s">fraud hunter.</em></h2>
+      <p class="p">As a Decision Scientist I wrote <mark>20+ production fraud rules</mark> across APAC and EMEA. They save <b>$15M+ a year</b> and still fire 100+ times a month. I also cut chargeback exposure by 15% across five high-risk markets.</p>
+      <div class="row3"><span class="stk" style="--c:var(--coral);--r:-4deg"><b>20+</b>rules live</span><span class="stk" style="--c:#fff;--r:3deg;--d:-1.5s"><b>$15M+</b>a year</span><span class="stk" style="--c:var(--gold);--r:-2deg;--d:-2.5s"><b>-15%</b>chargebacks</span></div>
+    </div>
+    <div class="log" aria-label="Simulated fraud rule log"><div class="hd"><span id="fT">fraud_rules.log</span><span id="fS">simulated</span></div><div id="feed"></div><div id="wh" hidden></div><div class="ft"><span id="fM">Think you can spot fraud faster than a rule?</span><button class="btn" id="fGo" style="background:var(--coral)">Play, 20 sec</button></div></div>
+  </div>
+</section>
 
-						<!-- Posts -->
-							<section>
-						<h3>About me</h3>
-								<p><span class="image left"><img src="images/pp.png" alt="" /></span>Rohit Dubey is a Computer Science student at Andhra University College of Engineering, Visakhapatnam. Rohit has achieved success as an intern with well-established companies such as Peacock Solar. After spending more than 3 years in Programming, he understands what drives a software. He is passionate about data. He aspires to become a successful data scientist.</p>
-							</section>
-					</div>
-                
-				<!-- Footer -->s
-					<footer id="footer">
-						<section class="split contact">
-							<section class="alt">
-								<h3>Address</h3>
-								<p>Visakhapatnam, India</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p>+91-9553266257</p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p>dubeyrohit1999@gmail.com</p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="https://www.linkedin.com/in/rohitdubey1999/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-									<li><a href="https://www.facebook.com/rohitiscute06" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="https://github.com/rohitdubey03" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
+<style>
+#amazon .cat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding:18px;background:#fff;border:3px solid var(--dark);border-radius:20px;box-shadow:8px 8px 0 var(--dark)}
+#amazon .cat{touch-action:pan-y;cursor:crosshair}#amazon .cat i{aspect-ratio:1;border-radius:5px;background:#ead9b3;transition:background .25s,transform .35s cubic-bezier(.2,1.9,.4,1);transform:rotate(var(--t));display:grid;place-items:center;font:700 clamp(13px,1.4vw,18px) Inter,sans-serif;color:#7a6430}
+#amazon .cat i.fix{background:var(--cob);color:#fff;transform:none}
+#amazon .gmv{margin-top:18px;font:800 clamp(30px,4vw,52px) Unbounded,sans-serif;color:var(--dark)}
+#amazon .gmv small{display:block;font:600 14px Inter,sans-serif}
+</style>
+<section class="scene" id="amazon" data-bg="#ffb81c" data-ink="#0e1026" data-acc="#2438ff" data-say="Next stop: Amazon. Loading the first crate.">
+  <div class="wrap two">
+    <div>
+      <div class="stop">stop 2 · Amazon · 2022 to 2024</div>
+      <h2>The <em class="s">money finder.</em></h2>
+      <p class="p">As a Business Analyst I tracked why sellers were abandoning listings, fixed the catalog friction and <mark style="color:#fff">recovered $1.2M in GMV</mark>. I also built the logic that attributes sales across business units for a 5M+ product catalog, and ran 10+ QuickSight dashboards.</p>
+      <p class="p">On the side, I mentored 10+ analysts at Enki Labs. 60% of them landed full-time analytics jobs.</p>
+    </div>
+    <div><div class="cat" id="cat" aria-hidden="true"></div><div class="gmv"><span id="gmv">$0.00M</span><small id="gmvS">Broken listings make no money. Sweep over them to fix the catalog.</small></div></div>
+  </div>
+</section>
 
-				
+<style>
+#linkby .race{background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:20px;box-shadow:8px 8px 0 var(--dark);padding:24px}
+#linkby .lane{margin:8px 0 12px}
+#linkby .lane div{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+#linkby .trk{height:22px;background:#eef0f7;border-radius:99px;overflow:hidden;border:2px solid var(--dark)}
+#linkby .trk i{display:block;height:100%;width:0;border-radius:99px}
+#linkby .duel{border-top:3px dashed var(--dark);margin-top:20px;padding-top:16px;display:grid;gap:8px}
+#linkby .dt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}#linkby .duel .btn{touch-action:manipulation;user-select:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:2px solid var(--dark);border-radius:99px;padding:4px 12px;font:600 13px "JetBrains Mono",monospace;background:#fff}
+</style>
+<section class="scene" id="linkby" data-bg="#8ff0c4" data-ink="#0e1026" data-acc="#2438ff" data-say="Linkby. One analyst, a whole company.">
+  <div class="wrap two">
+    <div>
+      <div class="stop">stop 3 · Linkby · 2024 to 2026</div>
+      <h2>The <em class="s">one-man data team.</em></h2>
+      <p class="p">As Lead Product Analyst at a Series A ad-tech company I was the only analyst, reporting to the CEO across three continents. I built an <mark style="color:#fff">agentic fraud pipeline on the Claude API</mark> that covers 300+ campaigns and protects $500K+ of ad spend. I moved the company off spreadsheets onto Postgres and dbt, and built the KPI pack behind an <b>8-figure VC raise</b>.</p>
+      <div class="row3"><span class="stk" style="--c:#fff;--r:-3deg"><b>8-figure</b>raise, my KPI pack</span><span class="stk" style="--c:var(--gold);--r:4deg;--d:-2s"><b>+18%</b>lead conversion QoQ</span></div>
+    </div>
+    <div class="race" id="race">
+      <h3 style="font-size:20px">Fraud review, per campaign</h3>
+      <div class="lane"><div><span>Before</span><span>~3 hours</span></div><div class="trk"><i style="background:var(--coral)" data-w="100"></i></div></div>
+      <div class="lane"><div><span>After my pipeline</span><span>under 30 min</span></div><div class="trk"><i style="background:var(--cob)" data-w="16"></i></div></div>
+      <h3 style="font-size:20px">Manual reporting</h3>
+      <div class="lane"><div><span>Before dbt</span><span>all of it</span></div><div class="trk"><i style="background:var(--coral)" data-w="100"></i></div></div>
+      <div class="lane" style="margin-bottom:0"><div><span>After</span><span>-90%</span></div><div class="trk"><i style="background:var(--cob)" data-w="10"></i></div></div>
+      <div class="duel"><div class="dt"><b>You vs the pipeline</b><span id="dM">25 campaigns. Tap as fast as you can.</span></div><div class="trk"><i id="dY" style="background:var(--gold)"></i></div><div class="trk"><i id="dR" style="background:var(--cob)"></i></div><button class="btn" id="dGo" style="background:var(--mint)">Start reviewing</button></div>
+      <div class="chips"><span>SQL</span><span>dbt</span><span>PostgreSQL</span><span>Python</span><span>Claude API</span><span>Preset</span><span>BigQuery</span><span>RAG</span></div>
+    </div>
+  </div>
+</section>
 
+<section class="scene" id="traffic" data-bg="#ff7a45" data-ink="#0e1026" data-acc="#ffffff" data-say="Rush hour. Hold on to something.">
+  <div class="wrap">
+    <div class="stop">diversion · the job market</div>
+    <h2>The <em class="s">rush hour.</em></h2>
+    <p class="p">Every analyst drives through this. Dodge the ad hoc requests and the legacy ETL, collect chai and passing dbt runs, and reach the office in 35 seconds. Honk to clear your lane. The cow does not respond to honking.</p>
+    <div class="game"><canvas id="rush" tabindex="0" aria-label="Rush hour driving game. Up and down arrows change lane, space honks."></canvas><button class="btn mid" id="rushGo">Start driving</button><button class="btn cor" id="rushH" hidden>HORN</button></div>
+    <p class="say" id="rushM" aria-live="polite">Three rickshaws, 35 seconds, no indicators.</p>
+  </div>
+</section>
 
-			</div>
+<style>
+#lab .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+#lab .ctl{display:flex;gap:8px;align-items:center}
+#lab .ctl button{width:46px;height:46px;border-radius:50%;border:3px solid var(--dark);background:#fff;font-weight:800;color:var(--dark)}
+#lab .ctl button.on{background:var(--dark);color:#fff}
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(560px,86%);scroll-snap-align:start;background:var(--c);color:var(--dark);border:3px solid var(--dark);border-radius:26px;box-shadow:8px 8px 0 var(--dark);padding:24px;display:flex;flex-direction:column;gap:12px}
+.card .tp{display:flex;justify-content:space-between;gap:12px}
+.card h3{font-size:clamp(30px,3.4vw,44px)}
+.card .n{font:italic 18px "Instrument Serif",serif}
+.card .mas{width:clamp(74px,9vw,100px);flex:none;cursor:pointer;animation:fl 3.4s ease-in-out infinite}
+.card .one{font-weight:800;font-size:17px}
+.card p{margin:0}
+.card .shot{perspective:900px}
+.card .shot img{border-radius:14px;border:2px solid var(--dark);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s;width:100%;max-height:240px;object-fit:cover;object-position:top}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.card .tags span{background:#0e10261a;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:600}
+.card .go{font-weight:800;align-self:flex-start;border-bottom:2px solid;text-decoration:none}
+.grid9{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:auto}
+.grid9 i{aspect-ratio:2.4/1;border-radius:3px;background:#ffffff1f;transition:background .4s}
+.grid9 i.on{background:var(--mint)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+@media(max-width:760px){.minis{grid-template-columns:minmax(0,1fr)}}
+.minis div{background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:18px;padding:16px 20px;box-shadow:5px 5px 0 var(--dark)}
+.minis b{font-family:Unbounded,sans-serif}
+</style>
+<section class="scene" id="lab" data-bg="#d9ccff" data-ink="#0e1026" data-acc="#ff3d6e" data-say="The lab. Passengers, hop in!">
+  <div class="wrap">
+    <div class="top">
+      <div><div class="stop">stop 4 · after hours · 2026</div><h2>The <em class="s">builder.</em></h2><p class="p" style="max-width:60ch">Every one of these started as a problem I had on a Tuesday. Free, mostly in Chrome, and the mascots are there because software should look back at you. Poke them, then watch them climb into the rickshaw.</p></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="car" id="car"></div>
+    <div class="minis">
+      <div><b>Memory Bot</b> · Slack assistant answering from Slack, Notion and Linear history with citations. RAG on pgvector, under 8 seconds, about $0 a month.</div>
+      <div><b>Gmail triage</b> · labels job-application emails and logs them to a Sheet. A rules pre-filter in front of the LLM cut cost per email by ~70%.</div>
+    </div>
+  </div>
+</section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+<style>
+#football{display:block}#football::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0b 0 90px,transparent 90px 180px);pointer-events:none}
+#football .wrap{position:relative}
+#pcard{--x:30%;--y:20%;position:relative;width:min(330px,100%);margin:0 auto;border-radius:26px;padding:16px;color:var(--dark);background:linear-gradient(150deg,#fff6c9,#ffcf1c 40%,#ff9d2e 75%,#fff0a8);border:4px solid var(--dark);box-shadow:10px 10px 0 var(--dark);rotate:3deg;transition:transform .15s;overflow:hidden}
+#pcard::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#fff9,transparent 34%),repeating-linear-gradient(115deg,#ff6bd61f 0 14px,#6bffea1f 14px 28px,#fff36b1f 28px 42px);background-position:0 0,var(--x) var(--y);mix-blend-mode:screen;pointer-events:none}
+#pcard .im{position:relative;border:3px solid var(--dark);border-radius:16px;overflow:hidden;aspect-ratio:1/1}#pcard .im img{width:100%;height:100%;object-fit:cover;object-position:46% 20%}
+#pcard .rt{position:absolute;left:10px;top:10px;z-index:1;background:var(--dark);color:var(--gold);border-radius:12px;padding:8px 12px;text-align:center;font:800 30px/1 Unbounded,sans-serif}#pcard .rt small{display:block;font:700 14px/1.2 Inter,sans-serif;color:#fff;margin-top:4px}
+#pcard h3{font-size:25px;text-align:center;margin:12px 0 8px}
+#pcard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;margin:0;font-weight:700;font-size:15px}#pcard dl div{display:flex;justify-content:space-between;border-bottom:2px solid #0e102626}#pcard dd{margin:0;font-family:Unbounded,sans-serif}
+#pcard p{margin:10px 0 0;text-align:center;font-size:13px;font-weight:600}
+.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:56px;background:#0f5c33;border:4px solid #7a4a2c;border-radius:22px;padding:clamp(14px,2.4vw,28px);box-shadow:9px 9px 0 var(--dark)}
+@media(max-width:880px){.board{grid-template-columns:minmax(0,1fr)}}
+#tac{width:100%;height:auto;display:block}.pl{cursor:pointer}.pl.on circle{fill:#c6f432}
+#tacL{display:grid;gap:8px}#tacL button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;text-align:left;background:#ffffff12;color:#fff;border:2px solid transparent;border-radius:14px;padding:10px 12px;line-height:1.4;transition:background .2s,transform .2s}
+#tacL button b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--dark);font:800 14px Unbounded,sans-serif}
+#tacL button[aria-current=true]{background:#c6f432;color:var(--dark);transform:translateX(-6px)}
+#football h3.h{font-size:clamp(26px,3.4vw,44px);margin-top:64px}
+</style>
+<section class="scene" id="football" data-bg="#1f8a4c" data-ink="#ffffff" data-acc="#c6f432" data-say="Match day. Everyone out, bring a scarf.">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="stop">stadium exit · football · 2023 to now</div>
+        <h2>The <em class="s">football brain.</em></h2>
+        <p class="p">With <mark>Liam Cooper, former Leeds United captain</mark>, I built a Master's-level strategic audit and proposal for a Category 1 academy. It got a Distinction.</p>
+        <p class="p">I would do this full time for a club that wants a data person who has read the transfer rules and still loves a scrappy 1-0.</p>
+        <div class="row3"><span class="stk" style="--c:var(--lime);--r:-4deg"><b>Top 10</b>FPL goal, overall</span><span class="stk" style="--c:#fff;--r:3deg;--d:-2s"><b>1600+</b>chess.com</span></div>
+      </div>
+      <div id="pcard"><div class="rt">93<small>DATA</small></div><div class="im"><img src="img/leeds.webp" alt="Rohit in a Leeds United shirt beside a mountain lake" draggable="false"></div><h3>ROHIT DUBEY</h3><dl><div><dt>SQL</dt><dd>97</dd></div><div><dt>Vision</dt><dd>91</dd></div><div><dt>Stamina</dt><dd>2 AM</dd></div><div><dt>Pace</dt><dd>41</dd></div><div><dt>Spreadsheets</dt><dd>99</dd></div><div><dt>Defending</dt><dd>dbt</dd></div></dl><p>Ratings by Rohit. Not independently audited.</p></div>
+    </div>
 
-	</body>
+    <h3 class="h">The audit, in four passes</h3>
+    <div class="board" style="margin-top:20px">
+      <div><svg id="tac" viewBox="0 0 580 260" role="img" aria-label="Tactics board with four numbered players passing a ball towards goal"></svg><button class="btn" id="tacB" style="margin-top:14px;background:var(--lime)">Pass it on →</button></div>
+      <div id="tacL">
+        <button><b>1</b><span><strong>Find the leak.</strong> Over 60% of "near miss" academy players were bringing in £0 in transfer fees.</span></button>
+        <button><b>2</b><span><strong>Stress-test the money.</strong> Gate receipts, broadcast income and the parachute payment cliff, modelled for promotion and relegation.</span></button>
+        <button><b>3</b><span><strong>Scout the league.</strong> KPIs benchmarked across Championship clubs, plus loan moves judged on player welfare as well as league tier.</span></button>
+        <button><b>4</b><span><strong>Buy what others missed.</strong> A "Hidden Yield" recruitment lens for players released too early by top academies.</span></button>
+      </div>
+    </div>
+
+    <h3 class="h">You vs Rohit, on penalties</h3>
+    <p class="p" style="margin-top:10px">Five each, then sudden death. You shoot past hunch, then you go in goal against him.</p>
+    <div class="game"><canvas id="stad" tabindex="0" aria-label="Penalty shootout. Draw a line from the ball to the goal to shoot, or press keys 1 to 6. In goal, move the gloves with the pointer or arrow keys."></canvas><button class="btn mid" id="matchGo">Kick off</button><button class="btn cor" id="matchX" aria-label="Leave the pitch" hidden><span>Leave the pitch</span></button></div>
+    <p class="say" id="matchT" aria-live="polite">Floodlights on. The crowd is mostly data engineers.</p>
+  </div>
+</section>
+<style>
+#ooo .board{position:relative;height:min(560px,120vw)}
+#ooo .pol{position:absolute;width:clamp(150px,20vw,230px)}
+</style>
+<section class="scene" id="ooo" data-bg="#ffc2d4" data-ink="#0e1026" data-acc="#2438ff" data-say="Scenic route. Out of office.">
+  <div class="wrap">
+    <div class="stop">scenic route · out of office</div>
+    <h2>The <em class="s">wanderer.</em></h2>
+    <p class="p">Mountains, beaches, a lot of Bangkok and too many football shirts. The photos are loose, so throw them around.</p>
+    <button class="btn" id="shake" style="margin:18px 0 8px;background:var(--gold)">Shake the table</button>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<style>
+#query .con{background:#0b0d22;color:#e8eaff;border:3px solid #fff;border-radius:20px;box-shadow:10px 10px 0 var(--mint);font:14px/1.55 "JetBrains Mono",monospace;overflow:hidden}
+.con .bar{display:flex;gap:7px;align-items:center;padding:12px 14px;background:#151837}
+.con .bar i{width:11px;height:11px;border-radius:50%;background:#ff6b5e}.con .bar i:nth-child(2){background:#ffb81c}.con .bar i:nth-child(3){background:#8ff0c4}
+.con .bar b{margin-left:10px;font-weight:400;opacity:.6}
+#out{height:270px;overflow:auto;padding:14px 16px}
+#out .q{color:var(--mint)}#out .q::before{content:"rohit=> ";color:#7c82c9}
+#out table{border-collapse:collapse;margin:6px 0 12px;width:100%}
+#out td,#out th{border:1px solid #2a2f63;padding:5px 8px;text-align:left;vertical-align:top}
+#out th{color:var(--gold)}
+#out .meta{color:#7c82c9;margin-bottom:12px}#out .msg{margin:4px 0 12px}
+#out .cur{display:inline-block;width:8px;height:16px;background:var(--mint);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.con form{display:flex;border-top:1px solid #23275a}
+.con label{padding:12px 0 12px 16px;color:#7c82c9;white-space:nowrap}
+#qin{flex:1;background:transparent;border:0;color:#fff;font:16px "JetBrains Mono",monospace;padding:12px 10px;outline:none}
+.con form button{background:var(--mint);color:#0b0d22;border:0;padding:0 18px;font-weight:700}
+#qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#qchips button{background:#ffffff14;color:#fff;border:1.5px solid #ffffff55;border-radius:99px;padding:8px 14px;font:13px "JetBrains Mono",monospace;min-height:42px;transition:transform .2s,background .2s}
+#qchips button:hover{background:#ffffff2a;transform:translateY(-2px) rotate(-2deg)}
+</style>
+<section class="scene" id="query" data-bg="#151837" data-ink="#ffffff" data-acc="#8ff0c4" data-say="Still curious? Ask the database.">
+  <div class="wrap two">
+    <div>
+      <div class="stop">rest stop · rohit.db</div>
+      <h2>Still curious? <em class="s">Query me.</em></h2>
+      <p class="p">Type a question in SQL, or something close enough. The database is small, opinionated and does not take kindly to <code>drop table</code>.</p>
+    </div>
+    <div>
+      <div class="con" role="region" aria-label="Ask Rohit console">
+        <div class="bar"><i></i><i></i><i></i><b>rohit.db · ask me anything</b></div>
+        <div id="out" aria-live="polite"></div>
+        <form id="qf" autocomplete="off"><label for="qin">rohit=&gt;</label><input id="qin" placeholder="select * from jobs;" spellcheck="false"><button type="submit">run</button></form>
+      </div>
+      <div id="qchips"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact .port{position:relative;border:4px solid #fff;border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--gold);rotate:-2deg;aspect-ratio:4/5;max-width:420px;margin-left:auto}
+#contact .port img{width:100%;height:100%;object-fit:cover}
+#contact ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+#contact li a,#contact li button{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:99px;padding:10px 18px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--dark);min-height:48px;transition:transform .2s}
+#contact li a:hover,#contact li button:hover{transform:translate(-2px,-2px) rotate(-1.5deg)}
+#contact .big{font:800 clamp(13px,1.75vw,24px) Unbounded,sans-serif;white-space:nowrap}
+@media(max-width:880px){#contact .big{font-size:clamp(13px,3.9vw,24px)}#contact .port{margin:0 auto}}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:600px){.yn{grid-template-columns:minmax(0,1fr)}}
+.yn div{background:#ffffff18;border-radius:18px;padding:16px 18px}
+.yn h3{font-size:16px;margin-bottom:6px}
+.yn p{margin:3px 0;font-size:15px}
+</style>
+<section class="scene" id="contact" data-bg="#2438ff" data-ink="#ffffff" data-acc="#ffb81c" data-say="Last stop! Full house. Where to next?">
+  <div class="wrap two">
+    <div>
+      <div class="stop">last stop</div>
+      <h2>Let's <em class="s">talk.</em></h2>
+      <p class="p">About when I start. Based in Visakhapatnam, India, happy to work from anywhere with Wi-Fi, and happy to move with a visa.</p>
+      <div class="yn">
+        <div><h3>✓ Yes please</h3><p>Analytics engineering, product or senior data analyst roles</p><p>Fintech, fraud, marketplaces, growth, football clubs</p><p>Remote, or abroad with sponsorship</p></div>
+        <div><h3>✕ Probably not</h3><p>Pure ML research</p><p>Dashboards nobody opens</p><p>"Just pull the numbers" forever</p></div>
+      </div>
+      <ul>
+        <li><a href="mailto:dubeyrohit1999@gmail.com" class="big">dubeyrohit1999@gmail.com</a></li>
+        <li style="display:flex;flex-wrap:wrap;gap:12px"><button id="copy">Copy email</button><a href="https://www.linkedin.com/in/rohitdubey1999/">LinkedIn ↗</a><a href="https://github.com/rohitdubey03">GitHub ↗</a><a href="https://cleansheets.club/">cleansheets ↗</a></li>
+      </ul>
+    </div>
+    <div class="port"><img src="img/night.webp" alt="Rohit standing on a neon-lit street in Bangkok at night"></div>
+  </div>
+</section>
+
+<style>
+#bts{min-height:auto}
+#bts .t{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#bts .t a{background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:10px;padding:8px 12px;font-size:14px;text-decoration:none;transition:transform .2s}
+#bts .t a:hover{transform:translateY(-3px) rotate(-2deg)}
+#bts .two{align-items:start}
+#rcw{position:relative;max-width:360px;margin:0 auto;width:100%}
+#rcw .slot{height:16px;background:var(--dark);border-radius:99px;position:relative;z-index:2}
+#rc{background:#fffdf3;color:var(--dark);margin:-8px 14px 0;padding:26px 20px 30px;font:600 14px/1.7 "JetBrains Mono",monospace;box-shadow:0 14px 30px #0e102626;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+#rc.pr{animation:pr 1s steps(14) both}@keyframes pr{from{clip-path:inset(0 0 100% 0);transform:translateY(-12px)}to{clip-path:inset(0)}}
+#rc h3{font-size:19px;text-align:center;margin-bottom:2px}#rc p{margin:0;text-align:center}
+#rc dl{margin:12px 0;border-block:2px dashed #0e102655;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}#rc dd{margin:0;text-align:right}
+#rc .tot{display:flex;justify-content:space-between;font-size:19px;font-weight:600}
+#rcw .row3{justify-content:center;margin-top:18px}#rcw a.btn{text-decoration:none;display:inline-flex;align-items:center}
+#bts footer{margin-top:48px;font-size:14px;opacity:.7}
+</style>
+<section class="scene" id="bts" data-bg="#f3f4fb" data-ink="#0e1026" data-acc="#2438ff" data-say="Your receipt, boss. Tips welcome.">
+  <div class="wrap two">
+    <div>
+      <div class="stop">the garage</div>
+      <h2>The <em class="s">fossil layer.</em></h2>
+      <p class="p">Before the fraud rules came college projects: computer vision, MATLAB and a lot of EDA notebooks. They live here for archaeologists. B.Tech in Computer Science, Andhra University College of Engineering, 2017 to 2021.</p>
+      <div class="t" id="fossils"></div>
+      <footer>Made with SQL, sticky notes and four small creatures supervising.</footer>
+    </div>
+    <div id="rcw"><div class="slot"></div><div id="rc"></div><div class="row3"><a class="btn" style="background:var(--gold)" href="mailto:dubeyrohit1999@gmail.com?subject=Paying%20my%20rickshaw%20fare">Pay with an interview</a><button class="btn" id="again">Ride again</button></div></div>
+  </div>
+</section>
+</main>
+
+<script src="audio.js"></script>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=id=>document.getElementById(id),root=document.documentElement;let curS=null;
+const ss=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+
+/* ---------- ride stats, sound, fare ---------- */
+const HK={honk:[],drive:[],stop:[]};
+const S={fines:0,challans:0,rush:0,match:'',kicks:0,saves:0,px:0,honks:0,tips:0,caught:0,listings:0,goals:0,thrown:0,pokes:0,queries:0};
+const fx=(k,a)=>window.Snd?.fx(k,a);
+const fare=()=>30+S.px/90+S.tips*10+S.fines;
+const paint=()=>{$('fare').textContent='₹'+fare().toFixed(2)};
+const pref=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+let wantSound=pref('snd')!=='off';
+const sndUI=()=>{const on=!!window.Snd?.on;$('snd').classList.toggle('on',on);$('snd').setAttribute('aria-pressed',on);$('sndW').textContent=on?'Music on':'Music off'};
+async function soundOn(){if(!window.Snd)return;await Snd.start();sndUI()}
+/* browsers only allow sound after a click, tap or key, so the first one starts it */
+const unlock=e=>{if(!wantSound||window.Snd?.on||e.target.closest?.('#snd'))return;soundOn()};
+['pointerup','click','keydown'].forEach(t=>addEventListener(t,unlock,true));
+$('snd').addEventListener('click',()=>{if(window.Snd?.on){wantSound=false;pref('snd','off');Snd.stop();setTimeout(sndUI,20);$('snd').classList.remove('on');$('sndW').textContent='Music off'}else{wantSound=true;pref('snd','on');soundOn()}});
+
+/* ---------- mascots ---------- */
+function eyes(x1,y1,x2,y2,r,dark){const e=(x,y)=>dark?`<ellipse cx="${x}" cy="${y}" rx="${r*.8}" ry="${r}" fill="#0e1026"/><circle class="pp" data-r="${r*.35}" cx="${x}" cy="${y}" r="${r*.3}" fill="#fff"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0e1026" stroke-width="2.5"/><circle class="pp" data-r="${r*.45}" cx="${x}" cy="${y}" r="${r*.5}" fill="#0e1026"/>`;return e(x1,y1)+e(x2,y2)}
+const M={
+psst:`<svg viewBox="0 0 120 110"><path d="M22 88c-14 0-16-20-4-24-4-22 18-36 34-26 8-16 34-14 40 4 18-2 26 22 12 32 6 12-4 20-14 16z" fill="#fff" stroke="#0e1026" stroke-width="3" stroke-linejoin="round"/>${eyes(48,60,72,60,10)}</svg>`,
+ahem:`<svg viewBox="0 0 120 110"><path d="M14 80c0-24 20-38 46-38s46 14 46 38c0 16-20 22-46 22S14 96 14 80z" fill="#ffb81c" stroke="#0e1026" stroke-width="3"/><ellipse cx="60" cy="90" rx="18" ry="11" fill="#ffe2a0"/><circle cx="38" cy="42" r="17" fill="#ffb81c" stroke="#0e1026" stroke-width="3"/><circle cx="82" cy="42" r="17" fill="#ffb81c" stroke="#0e1026" stroke-width="3"/>${eyes(38,42,82,42,10)}<path d="M40 70q20 12 40 0" stroke="#0e1026" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+tada:`<svg viewBox="0 0 120 110"><path d="M24 100L52 26l42 62z" fill="#ffb81c" stroke="#0e1026" stroke-width="3" stroke-linejoin="round"/><path d="M40 62l40 22M32 84l22 12M46 42l30 18" stroke="#ff6b5e" stroke-width="7" stroke-linecap="round"/><rect x="74" y="8" width="8" height="8" fill="#8ff0c4" transform="rotate(20 78 12)"/><rect x="96" y="24" width="8" height="8" fill="#c6f432" transform="rotate(-15 100 28)"/><circle cx="62" cy="10" r="4" fill="#ff6b5e"/>${eyes(46,68,66,76,8)}</svg>`,
+hunch:`<svg viewBox="0 0 120 110"><path d="M24 98V54c0-22 16-38 36-38s36 16 36 38v44l-12-8-12 8-12-8-12 8-12-8z" fill="#fff" stroke="#0e1026" stroke-width="3" stroke-linejoin="round"/>${eyes(48,56,72,56,11,1)}</svg>`};
+const P=[
+{k:'psst',c:'#8ff0c4',img:'shot-psst.webp',one:'Whispers answers during your browser calls.',p:'Live transcript of Google Meet and other browser calls. Questions go to the chat AI you already use, so there is no API key to buy, and answers appear beside your camera.',tags:['Chrome extension','Live transcription','Answer bank'],st:'v6.5 · shared with friends',say:'psst… say "it depends", then explain'},
+{k:'ahem',c:'#ffb81c',img:'shot-ahem.webp',one:'Gmail tracking that remembers whose turn it is.',p:'Opens, clicks and tracked PDFs, plus promises you made, threads waiting on you, follow-ups paced to how you actually reply and a calm morning brief. A golden frog keeps watch over the lake.',tags:['Chrome extension','Gmail','Follow-ups'],st:'in active build',say:'ahem. they opened it 3 times'},
+{k:'tada',c:'#ff8f84',img:'shot-tada.webp',one:'A job hunt that runs itself while you sleep.',p:'Scans thousands of postings against your own rules, scores the fit, checks official visa sponsor registers and flags anything posted since yesterday. Then it syncs everything to a Google Sheet.',tags:['Chrome extension','Visa check','Open source'],st:'open source',say:'tada! 7 new matches',href:'https://github.com/rohitdubey03/tada',go:'See the code'},
+{k:'hunch',c:'#c6f432',img:'shot-hunch.webp',one:'Fantasy Premier League, tested before trusted.',p:'Backtests your gut feelings against past gameweeks and ranks transfers and chips by their odds of a top-10 overall finish. Evidence first. Also happy to tell you to do nothing.',tags:['Chrome extension','Backtesting','Season planner'],st:'v2 · private beta',say:'hold. the data says wait'}];
+const tag=(k,cls,extra='')=>M[k].replace('<svg',`<svg class="${cls}" data-k="${k}" role="button" tabindex="0" aria-label="${k} mascot" ${extra}`);
+
+/* ---------- rickshaw ---------- */
+const O='stroke="#0e1026" stroke-width="5" stroke-linejoin="round"';
+const pass=(k,x,y)=>`<g class="pass" id="p-${k}">${M[k].replace('<svg',`<svg x="${x}" y="${y}" width="58" height="53"`)}</g>`;
+const crate=(id,t,x,y,c)=>`<g class="crate" id="${id}"><rect x="${x}" y="${y}" width="${t.length*16+32}" height="34" rx="6" fill="${c}" ${O}/><text x="${x+16}" y="${y+25}" font-family="Inter,sans-serif" font-weight="800" font-size="21" fill="#0e1026">${t}</text></g>`;
+const wheel=(id,x,y,r)=>`<g class="wh" id="${id}"><image href="img/a-wheel.webp" x="${x-r}" y="${y-r}" width="${r*2}" height="${r*2}"/></g>`;
+/* back to front: passengers, body, driver, wheels, head */
+const DRV=`<g class="drv"><path d="M386 206L370 146" stroke="#0e1026" stroke-width="9" stroke-linecap="round"/><path d="M336 154l38-13" stroke="#0e1026" stroke-width="8" stroke-linecap="round"/><image href="img/rb-drive.webp" x="263" y="100" width="110" height="156"/></g>`;
+$('ttsvg').innerHTML=`<ellipse cx="260" cy="330" rx="225" ry="9" fill="#0004"/>
+${crate('c3','LINKBY',140,-94,'#8ff0c4')}${crate('c2','AMAZON',122,-61,'#ffb81c')}${crate('c1','UBER',160,-28,'#fff')}
+<path d="M140 50H366L384 160 366 258H140z" fill="#6474d8"/><path d="M140 50H366L370 84H140z" fill="#3c4aa8"/>
+${pass('ahem',134,84)}${pass('hunch',178,78)}${pass('psst',134,132)}${pass('tada',176,130)}
+<image href="img/a-auto.webp" width="496" height="294"/>
+${DRV}${wheel('w1',96,286,46)}${wheel('w2',446,290,41)}
+<g><rect x="236" y="262" width="118" height="24" rx="4" fill="#fff" stroke="#0e1026" stroke-width="3"/><text x="295" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="16" fill="#0e1026">AP 31 SQL 1</text></g>
+<image id="ttHead" href="img/head.webp" x="264" y="34" width="68" height="80"/>`;
+
+const tt=$('tt'),ttb=$('ttb'),svgT=$('ttsvg'),w1=$('w1'),w2=$('w2');
+let bubT=0;
+function sayTT(t,ms=3800){ttb.textContent=t;ttb.classList.remove('pop','off');void ttb.offsetWidth;ttb.classList.add('pop');clearTimeout(bubT);bubT=setTimeout(()=>ttb.classList.add('off'),ms)}
+const HONKS=['Beep beep!','Side, please!','Horn OK please','Sorry, wrong lane.','Horn is working. Brakes, we will see.','Okay, that is a lot of honking.','The neighbours have emailed.'];
+function honk(){fx('honk');sayTT(HONKS[S.honks%HONKS.length],1800);S.honks++;HK.honk.forEach(f=>f());if(!calm)svgT.animate([{transform:'translateY(0)'},{transform:'translateY(-26px) rotate(-7deg)'},{transform:'translateY(0)'}],{duration:460,easing:'cubic-bezier(.3,1.6,.5,1)'})}
+svgT.addEventListener('click',honk);svgT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();honk()}});
+$('honk').addEventListener('click',honk);
+
+/* ---------- headline ---------- */
+const h1=$('h1');h1.innerHTML=h1.innerHTML.replace(/(Hi,|I'm)/g,'<span class="w">$1</span>').replace('<em','<em style="display:inline-block;animation:rise .9s .25s cubic-bezier(.2,1.5,.4,1) both"');
+
+/* ---------- lab carousel ---------- */
+const cards=P.map((p,i)=>`<article class="card" style="--c:${p.c}"><div class="tp"><div><span class="n">${i+1} / 5</span><h3>${p.k}</h3><div style="font:600 13px 'JetBrains Mono',monospace;opacity:.75">${p.st}</div></div>${tag(p.k,'mas')}</div><div class="one">${p.one}</div><p>${p.p}</p><div class="shot"><img src="img/${p.img}" alt="Screenshot of ${p.k}" loading="lazy"></div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.href?`<a class="go" href="${p.href}">${p.go} →</a>`:''}</article>`);
+cards.push(`<article class="card" style="--c:#0e1026;color:#fff"><div class="tp"><div><span class="n">5 / 5</span><h3>cleansheets</h3><div style="font:600 13px 'JetBrains Mono',monospace;opacity:.75">live · co-founded</div></div></div><div class="one">Let the repetitive part of a small business run itself.</div><p>Rule-based automations for lean teams: weekly reports, bank-to-invoice matching, overdue reminders and low-stock alerts, mostly in Google Sheets and Excel. Rules first, AI only where it earns it. Fixed price, live in two to three weeks, $0 running cost, and the client owns the code.</p><div class="grid9" id="g9"></div><a class="go" style="color:var(--mint)" href="https://cleansheets.club/">cleansheets.club →</a></article>`);
+const car=$('car');car.innerHTML=cards.join('');
+$('g9').innerHTML='<i></i>'.repeat(36);
+$('ctl').innerHTML='<button aria-label="Previous" data-d="-1">←</button>'+[1,2,3,4,5].map(n=>`<button data-n="${n-1}" aria-label="Project ${n}">${n}</button>`).join('')+'<button aria-label="Next" data-d="1">→</button>';
+const go=i=>{const c=car.children[Math.max(0,Math.min(4,i))];car.scrollTo({left:c.offsetLeft-car.offsetLeft,behavior:calm?'auto':'smooth'})};
+const cur=()=>Math.round(car.scrollLeft/(car.children[1].offsetLeft-car.children[0].offsetLeft));
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.n!==undefined?+b.dataset.n:cur()+ +b.dataset.d)});
+const mark=()=>{const c=cur();$('ctl').querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===c))};car.addEventListener('scroll',mark,{passive:true});mark();
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});car.tabIndex=0;
+const g9=[...document.querySelectorAll('#g9 i')];if(!calm)setInterval(()=>g9[Math.random()*36|0].classList.toggle('on'),200);else g9.forEach((c,i)=>i%3||c.classList.add('on'));
+document.querySelectorAll('.shot img').forEach(im=>{im.addEventListener('pointermove',e=>{if(calm)return;const b=im.getBoundingClientRect();im.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*14+'deg');im.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*10+'deg')});im.addEventListener('pointerleave',()=>{im.style.setProperty('--rx','0deg');im.style.setProperty('--ry','0deg')})});
+
+/* ---------- eyes ---------- */
+const pps=[...document.querySelectorAll('.pp')];pps.forEach(p=>{p._x=+p.getAttribute('cx');p._y=+p.getAttribute('cy')});
+let mx=innerWidth/2,my=innerHeight/2,er=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!er)er=requestAnimationFrame(look)});
+function look(){er=0;pps.forEach(p=>{const s=p.ownerSVGElement,b=s.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)return;const sc=b.width/120,cx=b.left+p._x*sc,cy=b.top+p._y*sc,a=Math.atan2(my-cy,mx-cx),d=Math.min(1,Math.hypot(mx-cx,my-cy)/200),r=+p.dataset.r*d;p.setAttribute('cx',p._x+Math.cos(a)*r);p.setAttribute('cy',p._y+Math.sin(a)*r)})}
+
+/* ---------- poke + confetti ---------- */
+function bub(el,t){const b=el.getBoundingClientRect(),d=document.createElement('div');d.textContent=t;Object.assign(d.style,{position:'fixed',left:b.left+b.width/2+'px',top:b.top-6+'px',transform:'translate(-50%,-100%)',background:'#fff',color:'#0e1026',border:'3px solid #0e1026',borderRadius:'14px',padding:'6px 12px',font:'700 13px Inter,sans-serif',whiteSpace:'nowrap',zIndex:50,boxShadow:'4px 4px 0 #0e1026',pointerEvents:'none'});document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function confetti(x,y,n=40){const cs=['#8ff0c4','#ffb81c','#ff6b5e','#c6f432','#fff','#2438ff'];for(let i=0;i<n;i++){const c=document.createElement('i');Object.assign(c.style,{position:'fixed',left:x+'px',top:y+'px',width:'9px',height:'9px',borderRadius:'2px',background:cs[i%6],zIndex:70,pointerEvents:'none'});document.body.appendChild(c);const a=-Math.PI/2+(Math.random()-.5)*2.6,v=120+Math.random()*260;c.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+300}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}}
+function poke(s){const k=s.dataset.k,p=P.find(x=>x.k===k),b=s.getBoundingClientRect();bub(s,p.say);fx(k);S.pokes++;if(calm)return;
+ const A={ahem:[[{transform:'translateY(0)'},{transform:'translateY(-44px) rotate(-10deg)'},{transform:'translateY(0)'}],540],psst:[[{transform:'scale(1)'},{transform:'scale(1.2,.8)'},{transform:'scale(.9,1.12)'},{transform:'scale(1)'}],500],hunch:[[{transform:'translateX(0)'},{transform:'translateX(-8px) rotate(-6deg)'},{transform:'translateX(8px) rotate(6deg)'},{transform:'translateX(0)'}],450],tada:[[{transform:'rotate(0)'},{transform:'rotate(-16deg)'},{transform:'rotate(0)'}],300]}[k];
+ s.animate(A[0],{duration:A[1],easing:'cubic-bezier(.3,1.6,.5,1)'});if(k==='tada')confetti(b.left+b.width*.7,b.top+b.height*.2)}
+document.addEventListener('click',e=>{const s=e.target.closest('svg[data-k]');if(s)poke(s)});
+document.addEventListener('keydown',e=>{const s=e.target.closest?.('svg[data-k]');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();poke(s)}});
+
+/* ---------- draggable stickers & photos ---------- */
+function draggable(el){let s=null,vx=0,vy=0,raf=0;const put=()=>el.style.translate=`${el._dx}px ${el._dy}px`;
+ el.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);s={x:e.clientX,y:e.clientY,dx:el._dx||0,dy:el._dy||0,m:0};vx=vy=0;el.setPointerCapture(e.pointerId);el.style.zIndex=30;el.style.animationPlayState='paused';fx('pop')});
+ el.addEventListener('pointermove',e=>{if(!s)return;const nx=s.dx+e.clientX-s.x,ny=s.dy+e.clientY-s.y;vx=vx*.5+(nx-(el._dx||0))*.5;vy=vy*.5+(ny-(el._dy||0))*.5;s.m+=Math.abs(e.movementX)+Math.abs(e.movementY);el._dx=nx;el._dy=ny;put()});
+ const up=()=>{if(!s)return;const far=s.m>30;s=null;el.style.animationPlayState='';if(far){S.thrown++;fx('swish')}if(calm)return;el.animate([{scale:1.1},{scale:1}],{duration:300,easing:'cubic-bezier(.3,1.6,.5,1)'});if(far)fly()};
+ const fly=()=>{vx*=.94;vy*=.94;const b=el.getBoundingClientRect();if((b.left<0&&vx<0)||(b.right>root.clientWidth&&vx>0)){vx*=-.8;fx('tick')}el._dx+=vx;el._dy+=vy;put();if(Math.hypot(vx,vy)>.4)raf=requestAnimationFrame(fly)};
+ el._toss=(x,y)=>{el._dx=el._dx||0;el._dy=el._dy||0;vx=x;vy=y;cancelAnimationFrame(raf);fly()};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{s=null;el.style.animationPlayState=''})}
+const PH=[['hills','Ignoring a perfectly good view to check one more thing.',2,6,-6],['billboard','That bird has better engagement than most dashboards.',24,0,4],['coffee','Coffee first. Queries second.',47,10,-3],['beach','Out of office. Mentally, at least.',68,2,6],['pizza','Phuket. A ranked pizza place, obviously.',12,40,5],['leeds','Leeds shirt, zero Wi-Fi.',58,38,-5]];
+$('board').innerHTML=PH.map(p=>`<figure class="pol" style="left:min(${p[2]}%,calc(100% - clamp(150px,20vw,230px) - 10px));top:${p[3]}%;--r:${p[4]}deg;margin:0"><img src="img/${p[0]}.webp" alt="" loading="lazy" draggable="false"><p>${p[1]}</p></figure>`).join('');
+document.querySelectorAll('.stk,.pol').forEach(draggable);
+$('shake').addEventListener('click',()=>{fx('thud');fx('swish');S.thrown++;if(calm)return;const B=$('board').getBoundingClientRect();const kids=[...$('board').children],base=kids.map(p=>[p.offsetLeft+p.offsetWidth/2,p.offsetTop+p.offsetHeight/2]).sort(()=>Math.random()-.5);kids.forEach((p,i)=>{const b=p.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,tx=B.left+base[i][0]+Math.random()*60-30,ty=B.top+base[i][1]+Math.random()*50-25;p.style.zIndex=Math.random()*9|0;p.style.transition='rotate .7s';p.style.rotate=(Math.random()*30-15)+'deg';p._toss((tx-cx)*.062,(ty-cy)*.062)})});
+
+/* ---------- fraud feed ---------- */
+const feed=$('feed'),cities=['SGP','SYD','DXB','LON','JKT','BOM','MNL','AMS','KUL','BKK'],rules=['velocity_spike','card_bin_mismatch','device_farm','promo_abuse','gps_spoof','chargeback_ring','account_takeover'];
+let fi=0;function frow(){const bad=Math.random()<.35,r=rules[Math.random()*rules.length|0],t=new Date(Date.now()-Math.max(0,11-fi++)*900).toTimeString().slice(0,8);const d=document.createElement('div');d.className=bad?'bad':'ok';d.innerHTML=`<span>${t}</span><span>${cities[Math.random()*10|0]} · ${bad?r:'trip_'+(Math.random()*1e6|0)}</span><span>${bad?'BLOCKED':'ok'}</span>`;feed.prepend(d);while(feed.children.length>14)feed.lastChild.remove()}
+for(let i=0;i<12;i++)frow();let fiv=null;
+
+/* spot the fraud: tap the dodgy ones, leave real riders alone */
+const OKS=['Airport run, $41','Coffee run, $6','3 km ride, $8','Home at 11pm, $17','Usual commute, $9','School pickup, $12','Ride to the match, $15'],BADS=['37 cards, 1 phone','3 km ride, $912','In Dubai and Sydney at once','14 trips in 1 minute','Account is 9 seconds old','Trip across an ocean','50 promo codes, 1 rider'];
+const wh=$('wh');let gOn=0,gScore=0,gBad=0;
+wh.innerHTML='<button type="button" disabled></button>'.repeat(6);const slots=[...wh.children];
+wh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!gOn||!b.dataset.f)return;const bad=b.dataset.f==='1';b.dataset.f='';if(bad){gScore++;S.caught++;b.className='hit';b.textContent='BLOCKED';fx('good')}else{gBad++;b.className='oops';b.textContent='Real rider! Now they are walking.';fx('bad')}$('fS').textContent=`${gScore} caught`;clearTimeout(b._t);b._t=setTimeout(()=>empty(b),650)});
+const empty=b=>{b.className='';b.textContent='';b.dataset.f='';b.disabled=true};
+function spawn(){const fr=slots.filter(b=>b.disabled);if(!fr.length)return;const b=fr[Math.random()*fr.length|0],bad=Math.random()<.55,L=bad?BADS:OKS;b.disabled=false;b.dataset.f=bad?'1':'0';b.textContent=L[Math.random()*L.length|0];clearTimeout(b._t);b._t=setTimeout(()=>empty(b),2300);fx('tick')}
+$('fGo').addEventListener('click',()=>{if(gOn)return;gOn=1;gScore=gBad=0;feed.style.display='none';wh.hidden=false;$('fGo').hidden=true;$('fT').textContent='spot the fraud';$('fS').textContent='0 caught';let left=20;$('fM').textContent='Tap the fraudsters. Leave real riders alone. 20s';spawn();spawn();
+ const sp=setInterval(spawn,620),tk=setInterval(()=>{left--;$('fM').textContent=`Tap the fraudsters. Leave real riders alone. ${left}s`;if(left>0)return;clearInterval(sp);clearInterval(tk);gOn=0;slots.forEach(b=>{clearTimeout(b._t);empty(b)});wh.hidden=true;feed.style.display='';$('fGo').hidden=false;$('fGo').textContent='Again';$('fT').textContent='fraud_rules.log';$('fS').textContent='simulated';
+  $('fM').textContent=`${gScore} caught, ${gBad} real rider${gBad===1?'':'s'} annoyed. `+(gBad>2?'Now you know why this job is hard.':gScore>=12?'Suspiciously good. Are you one of them?':'The rules do this all night without blinking.');if(gScore>=8){fx('tada');const b=$('fGo').getBoundingClientRect();if(!calm)confetti(b.left,b.top,40)}},1000)});
+
+/* ---------- amazon catalog: sweep to fix ---------- */
+const cat=$('cat');cat.innerHTML=Array.from({length:60},()=>`<i style="--t:${(Math.random()*36-18).toFixed(0)}deg">?</i>`).join('');const ci=[...cat.children];let civ=null,fixed=0;
+function fix(c,mine){if(!c||c.parentElement!==cat||c.classList.contains('fix'))return;c.classList.add('fix');c.textContent='✓';fixed++;if(mine){S.listings++;fx('coin',fixed)}
+ $('gmv').textContent='$'+(1.2*fixed/60).toFixed(2)+'M';if(fixed===60){clearInterval(civ);$('gmv').textContent='$1.2M';$('gmvS').textContent='Recovered. Every listing is live and selling again.';fx('cash');const b=cat.getBoundingClientRect();if(!calm&&b.bottom>0&&b.top<innerHeight)confetti(b.left+b.width/2,b.top+b.height/2,60)}}
+cat.addEventListener('pointermove',e=>fix(document.elementFromPoint(e.clientX,e.clientY),1));cat.addEventListener('pointerdown',e=>{if(e.target!==cat)e.target.releasePointerCapture?.(e.pointerId);fix(document.elementFromPoint(e.clientX,e.clientY),1)});
+
+/* ---------- linkby: race the pipeline ---------- */
+let dOn=0,dN=0,dT=0;const dY=$('dY'),dR=$('dR'),dG=$('dGo');dY.style.width=dR.style.width='0%';
+const dEnd=won=>{dOn=2;cancelAnimationFrame(dT);$('dM').textContent=won?'You beat it?! Fine, you are hired too.':`Pipeline: 25. You: ${dN}. It also does weekends.`;dG.textContent='Rematch';fx(won?'tada':'crickets');if(won&&!calm){const b=dG.getBoundingClientRect();confetti(b.left+b.width/2,b.top,50)}setTimeout(()=>dOn=0,900)};
+dG.addEventListener('click',()=>{if(dOn===2)return;if(!dOn){dOn=1;dN=0;dY.style.width=dR.style.width='0%';dG.textContent='Review! Review! Review!';$('dM').textContent='Yellow is you. Blue is the pipeline.';const t0=performance.now();const go=t=>{const k=Math.min(1,(t-t0)/4600);dR.style.width=k*100+'%';if(k<1)dT=requestAnimationFrame(go);else if(dOn===1)dEnd(false)};dT=requestAnimationFrame(go);return}
+ dN++;dY.style.width=dN*4+'%';fx('tick');if(dN>=25)dEnd(true)});
+
+/* ---------- scenes ---------- */
+const scenes=[...document.querySelectorAll('.scene')];
+const gotIn={};let gateUp=false,rcT=0;
+function enter(s){if(curS===s)return;curS=s;const d=s.dataset;document.body.style.background=d.bg;document.body.style.color=d.ink;root.style.setProperty('--acc',d.acc);sayTT(d.say);window.Snd?.mood(s.id);air(s.id);document.querySelectorAll('#marks button').forEach((b,i)=>{b.classList.toggle('at',scenes[i]===s);b.classList.toggle('was',i<scenes.indexOf(s))});
+ const id=s.id,ord=['uber','amazon','linkby'];ord.forEach((o,i)=>{if(scenes.findIndex(x=>x.id===id)>=scenes.findIndex(x=>x.id===o)){const c=$('c'+(i+1));if(!c.classList.contains('in')){c.classList.add('in');setTimeout(()=>fx('thud'),320)}}});
+ if(scenes.findIndex(x=>x.id===id)>=scenes.findIndex(x=>x.id==='lab'))P.forEach((p,i)=>{if(!gotIn[p.k]){gotIn[p.k]=1;setTimeout(()=>{$('p-'+p.k).classList.add('in');fx('pop')},calm?0:300+i*350)}});
+ clearInterval(fiv);clearInterval(civ);
+ if(id==='uber'&&!calm)fiv=setInterval(frow,700);
+ if(id==='amazon'&&fixed<60)civ=setInterval(()=>{const l=ci.filter(c=>!c.classList.contains('fix'));fix(l[Math.random()*l.length|0])},calm?60:420);
+ clearInterval(rcT);if(id==='bts'){receipt();rcT=setInterval(receipt,700)}
+ if(id==='linkby')document.querySelectorAll('#race [data-w]').forEach((b,i)=>{b.style.transition=calm?'none':`width ${1.2+i*.1}s cubic-bezier(.2,.9,.3,1) ${i*.25}s`;b.style.width=b.dataset.w+'%'})}
+/* the stop under the middle of the screen is the current one, however tall it is */
+const find=()=>{const m=innerHeight*.5;let c=scenes[0];for(const s of scenes)if(s.getBoundingClientRect().top<=m)c=s;enter(c)};
+
+/* ---------- skyline and weather ---------- */
+const cv=$('air'),cx=cv.getContext('2d');let bits=[],aK='',dpr=1,aRun=0;
+/* kind: glyphs, fall speed, sway, size, alpha */
+const AIR={home:{g:['+','%','#','$'],v:-.25,w:.4,z:22,a:.22,n:18},uber:{rain:1,v:9,n:60,a:.28},amazon:{box:['#2438ff','#ff6b5e','#fff'],v:.9,w:.5,z:16,a:.6,n:12},linkby:{g:['0','1','∑','⨝'],v:.7,w:.2,z:20,a:.25,n:22},traffic:{g:['♪','!','♫','!!'],v:-.9,w:1.1,z:24,a:.4,n:20},lab:{g:['★','✦','♥','♪'],v:-.4,w:.7,z:22,a:.4,n:18},football:{box:['#fff','#c6f432','#ffb81c'],v:1.3,w:1.2,z:8,a:.55,n:26},ooo:{g:['✈','☁','☀','♪'],v:-.2,w:1.4,z:30,a:.45,n:11},query:{dot:'#8ff0c4',v:-.15,w:1.1,z:3,a:.8,n:26},contact:{box:['#ffb81c','#8ff0c4','#ff6b5e','#fff'],v:1,w:1.4,z:9,a:.6,n:26},bts:{g:['∫','{ }','π','01'],v:-.2,w:.3,z:22,a:.18,n:12}};
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
+function air(k){if(k===aK)return;aK=k;const A=AIR[k],n=Math.ceil(A.n*(innerWidth<700?.55:1));bits=Array.from({length:n},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.6+Math.random()*.8,p:Math.random()*6.3,i}));if(!calm&&!aRun){aRun=1;requestAnimationFrame(wind)}else if(calm)wind(0)}
+function wind(t){const A=AIR[aK],W=innerWidth,H=innerHeight;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.globalAlpha=A.a;cx.textAlign='center';const ink=curS?curS.dataset.ink:'#fff';
+ for(const b of bits){b.y+=A.v*b.s;b.x+=Math.sin(t/900+b.p)*(A.w||0)-vel*.05*b.s;if(b.y>H+30)b.y=-30;if(b.y<-30)b.y=H+30;if(b.x>W+30)b.x=-30;if(b.x<-30)b.x=W+30;
+  if(A.rain){cx.strokeStyle='#8fa0ff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-3-vel*.2,b.y+16*b.s);cx.stroke()}
+  else if(A.dot){cx.globalAlpha=A.a*(.4+.6*Math.abs(Math.sin(t/700+b.p)));cx.fillStyle=A.dot;cx.beginPath();cx.arc(b.x,b.y,A.z*b.s,0,7);cx.fill()}
+  else{cx.save();cx.translate(b.x,b.y);cx.rotate(Math.sin(t/1100+b.p)*.7);if(A.box){const z=A.z*b.s;cx.fillStyle=A.box[b.i%A.box.length];cx.fillRect(-z/2,-z/2,z,z*(A.z>12?.8:.6));if(A.z>12){cx.fillStyle='#0e102655';cx.fillRect(-z*.08,-z/2,z*.16,z*.8)}}else{cx.fillStyle=ink;cx.font=`700 ${A.z*b.s}px Inter,sans-serif`;cx.fillText(A.g[b.i%A.g.length],0,0)}cx.restore()}}
+ if(!calm)requestAnimationFrame(wind)}
+
+/* ---------- road: stops to jump to, tips to collect ---------- */
+const NAMES=['Start','Uber','Amazon','Linkby','Rush hour','The lab','Football','Out of office','Query me','Contact','Receipt'];
+$('marks').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" aria-label="Go to ${n}"><span>${n}</span></button>`).join('');
+$('marks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){auto(false);RD.jump=performance.now();scenes[+b.dataset.i].scrollIntoView();fx('pop')}});
+const TIPS=Array.from({length:16},(_,i)=>.035+i*.0605),tipEl=TIPS.map(()=>{const i=document.createElement('i');i.className='tip';$('tips').appendChild(i);return i});let maxP=0;
+const span=()=>innerWidth*.92-tt.offsetWidth;
+function layout(){size();const h=root.scrollHeight-innerHeight,w=tt.offsetWidth;[...$('marks').children].forEach((b,i)=>b.style.left=innerWidth*.04+w/2+Math.min(1,scenes[i].offsetTop/h)*span()+'px');tipEl.forEach((t,i)=>t.style.left=innerWidth*.04+w*.95+TIPS[i]*span()+'px')}
+
+/* ---------- drive ---------- */
+let lastY=scrollY,vel=0,ang=0,lastPuff=0,raf2=0;
+function drive(){raf2=0;const y=scrollY,h=root.scrollHeight-innerHeight,p=h>0?Math.min(1,y/h):0,dy=y-lastY;lastY=y;vel=vel*.8+dy*.2;S.px+=Math.min(400,Math.abs(dy));
+ tt.style.left=(innerWidth*.04+p*span())+'px';ttb.classList.toggle('r',p>.5);find();paint();HK.drive.forEach(f=>f(p,dy,vel));
+ ang+=dy*.9;w1.style.transform=w2.style.transform=`rotate(${ang}deg)`;$('dash').style.backgroundPosition=`${-y*.9}px 0`;$('sky').style.webkitMaskPosition=$('sky').style.maskPosition=`${-y*.12}px 0`;
+ if(p>maxP){maxP=p;TIPS.forEach((t,i)=>{if(p>=t&&!tipEl[i]._got){tipEl[i]._got=1;S.tips++;setTimeout(()=>fx('coin',i),(S.tips%4)*70);if(calm)tipEl[i].remove();else tipEl[i].animate([{translate:'0 0',opacity:1},{translate:'0 -90px',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>tipEl[i].remove()}})}
+ if(!calm){svgT.style.transform=`rotate(${Math.max(-9,Math.min(9,-vel*.12))}deg)`;
+  const now=performance.now();if(Math.abs(dy)>6&&now-lastPuff>90){lastPuff=now;const b=tt.getBoundingClientRect(),pf=document.createElement('i');pf.className='puff';pf.style.left=(dy>0?b.left+4:b.right-14)+'px';pf.style.top=(b.bottom-26)+'px';document.body.appendChild(pf);pf.animate([{transform:'scale(.6)',opacity:.4},{transform:`translate(${dy>0?-50:50}px,-30px) scale(2.2)`,opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>pf.remove()}
+  if(Math.abs(vel)>.5)raf2=requestAnimationFrame(drive);else HK.stop.forEach(f=>f())}}
+addEventListener('scroll',()=>{if(!raf2)raf2=requestAnimationFrame(drive)},{passive:true});
+new ResizeObserver(()=>{layout();drive()}).observe(document.body);addEventListener('resize',()=>{layout();drive()});layout();drive();
+
+/* autopilot: cruises, slows down at each stop, lets go the moment you touch anything */
+let aOn=0,aLast=0,aAcc=0;
+function auto(on){if(!!aOn===on)return;if(on&&window.RD?.playing)return;aOn=on?1:0;$('auto').setAttribute('aria-pressed',on);$('autoI').textContent=on?'❚❚':'▶';$('autoW').textContent=on?'Stop':'Drive me';if(on){if(scrollY>=root.scrollHeight-innerHeight-4)scrollTo({top:0,behavior:'instant'});aLast=0;aAcc=scrollY;sayTT('Sit back. I know a shortcut.',2200);requestAnimationFrame(cruise)}}
+function cruise(t){if(!aOn)return;const dt=aLast?Math.min(50,t-aLast):16;aLast=t;let near=1e9;for(const s of scenes)near=Math.min(near,Math.abs(s.getBoundingClientRect().top));const v=near<90?38:300;aAcc+=v*dt/1000;scrollTo({top:aAcc,behavior:'instant'});if(aAcc>=root.scrollHeight-innerHeight)return auto(false);requestAnimationFrame(cruise)}
+$('auto').addEventListener('click',()=>auto(!aOn));$('ride').addEventListener('click',()=>auto(true));
+addEventListener('wheel',()=>auto(false),{passive:true});addEventListener('touchmove',()=>auto(false),{passive:true});
+addEventListener('pointerdown',e=>{if(!e.target.closest('#auto,#ride,#snd,#tt'))auto(false)});
+let gas=0;const gasGo=()=>{if(!gas)return;scrollBy({top:gas,behavior:'instant'});requestAnimationFrame(gasGo)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,.car')||gateUp||window.RD?.playing)return;const k=e.key.toLowerCase();if(k==='h')honk();else if(k==='m')$('snd').click();else if(k==='arrowright'||k==='arrowleft'){e.preventDefault();auto(false);const was=gas;gas=k==='arrowright'?16:-16;if(!was)gasGo()}else if([' ','pagedown','pageup','arrowdown','arrowup','home','end','escape'].includes(k)&&!e.target.closest('button'))auto(false)});
+addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))gas=0});addEventListener('blur',()=>gas=0);
+
+/* everyone nods along to the beat */
+if(window.Snd&&!calm)Snd.onBeat(b=>{$('ttHead').animate([{transform:'translateY(0)'},{transform:'translateY(5px) rotate(4deg)'},{transform:'translateY(0)'}],{duration:260});svgT.animate([{scale:'1 1'},{scale:'1.02 .965'},{scale:'1 1'}],{duration:300,easing:'ease-out'});document.querySelectorAll('.pass.in').forEach((p,i)=>{if((b+i)%2)p.animate([{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:300,easing:'ease-out'})})});
+
+/* ---------- receipt ---------- */
+let printed=0;
+function receipt(){const rows=[['Distance scrolled',(S.px/3800).toFixed(1)+' m'],['Tips collected',`${S.tips} of ${TIPS.length}`],['Honks',S.honks],['Fraudsters caught',S.caught],['Listings fixed',S.listings],['Shootout',S.match||'not played'],['Rush hour',S.rush?S.rush+' s':'took the bypass'],['Fines paid',S.fines?'₹'+S.fines:'none'],['Things thrown',S.thrown],['Creatures poked',S.pokes],['Queries run',S.queries]];
+ const no=S.honks>8?'Passenger rating: loud':S.match.startsWith('won')?'Passenger rating: match winner':S.fines>=500?'Passenger rating: wanted by the RTO':S.caught>=10?'Passenger rating: suspicious':S.thrown>=6?'Passenger rating: chaotic':'Passenger rating: five stars';
+ $('rc').innerHTML=`<h3>ROHIT RICKSHAW CO.</h3><p>${new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><div class="tot"><span>TOTAL</span><span>₹${fare().toFixed(2)}</span></div><p style="margin-top:8px">or 1 interview, same thing</p><p style="margin-top:8px">${no}</p>`;
+ if(!printed){printed=1;fx('print');setTimeout(()=>fx('cash'),900);if(!calm){$('rc').classList.add('pr');setTimeout(()=>$('rc').classList.remove('pr'),1050)}}}
+receipt.call(null);printed=0;document.querySelector('#rcw a.btn').addEventListener('click',()=>fx('cash'));$('again').addEventListener('click',()=>{scrollTo({top:0});honk()});
+
+/* ---------- console ---------- */
+const out=$('out'),qin=$('qin');
+const tbl=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="meta">(${rows.length} row${rows.length>1?'s':''})</div>`;
+const Q=[
+{m:/party|dance|disco/,r:()=>`<div class="msg">PARTY granted to public. Ten seconds. Go.</div>`,fx:()=>party()},
+{m:/challan|fine/,r:()=>tbl(['offence','fine'],[['speeding past the good bits','₹200'],['honking for sport','₹500'],['not hiring Rohit','priceless']])},
+{m:/cow|moo/,r:()=>`<div class="msg">1 cow found. Table is locked until she moves.</div>`,fx:()=>fx('moo')},
+{m:/jam|traffic/,r:()=>`<div class="msg">DEADLOCK detected on NH16. Everyone is honking.</div>`,fx:()=>window.RD.gridlock()},
+{m:/honk|beep|horn/,r:()=>`<div class="msg">HONK 1</div>`,fx:()=>honk()},
+{m:/sudo|salary|cost/,r:()=>`<div class="msg">Rohit is not in the sudoers file. He is, however, in the <a href="#contact">contact section ↓</a></div>`},
+{m:/coffee|chai|tea/,r:()=>`<div class="msg">1 cup inserted. Query performance improved 40%.</div>`,fx:()=>fx('pop')},
+{m:/drop|delete|truncate/,r:()=>`<div class="msg">ERROR: permission denied. The rickshaw is honking at you.</div>`,fx:()=>{fx('honk');sayTT('HEY. Not my table!');if(!calm)svgT.animate([{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],{duration:500})}},
+{m:/job|work|career|experience/,r:()=>tbl(['company','role','years'],[['Linkby','Lead Product Analyst','2024–2026'],['Amazon','Business Analyst','2022–2024'],['Uber','Decision Scientist I','2021–2022'],['Yantra Inc.','DS intern','2021']])},
+{m:/impact|money|saving|result/,r:()=>tbl(['where','what'],[['Uber','$15M+ a year in fraud savings'],['Amazon','$1.2M GMV recovered'],['Linkby','$500K+ ad spend protected'],['Linkby','KPI pack for an 8-figure raise']])},
+{m:/project|side|lab|build|psst|ahem|tada|hunch|clean/,r:()=>tbl(['name','does'],[...P.map(p=>[p.k,p.one]),['cleansheets','automations for small teams']])},
+{m:/skill|stack|tool|sql|python/,r:()=>tbl(['skill','level'],[['SQL','native speaker'],['dbt + Postgres','built the whole layer'],['Python','fluent, used with restraint'],['LLM pipelines','in production'],['Fraud & risk','Uber-tested'],['A/B testing','daily driver']])},
+{m:/status|hire|open|available|looking/,r:()=>`<div class="msg">status = <b style="color:var(--mint)">'open to work'</b><br>remote or visa-sponsored · can start now · <a href="#contact">details ↓</a></div>`},
+{m:/foot|leeds|fpl|chess|hobb|fun/,r:()=>tbl(['thing','stat'],[['football strategy','with Liam Cooper, Distinction'],['FPL','aiming top 10 overall'],['chess','1600+ on chess.com']])},
+{m:/who|about|rohit|\*/,r:()=>tbl(['field','value'],[['name','Rohit Dubey'],['does','turns messy data into decisions'],['based','Visakhapatnam, India'],['drives','a rickshaw, apparently'],['superpower','asking the second question']])},
+{m:/help|\?/,r:()=>`<div class="msg">try: select * from jobs; · select impact; · select * from side_projects; · select skills; · select status; · select football;</div>`}];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let busy=0,live=0;
+function run(q){q=q.trim();if(!q||busy)return;busy=1;if(live)S.queries++;const h=Q.find(x=>x.m.test(q.toLowerCase())),line=document.createElement('div');line.className='q';out.appendChild(line);let i=0;
+ const fin=()=>{line.textContent=q;out.insertAdjacentHTML('beforeend',h?h.r():`<div class="msg">0 rows. Better asked in person: <a href="#contact">say hi ↓</a></div>`);h?.fx?.();fx(h?'good':'crickets');out.scrollTop=out.scrollHeight;busy=0};
+ if(calm)return fin();const t=setInterval(()=>{if(i%2)fx('tick');line.innerHTML=esc(q.slice(0,++i))+'<span class="cur"></span>';out.scrollTop=out.scrollHeight;if(i>=q.length){clearInterval(t);setTimeout(fin,160)}},26)}
+$('qf').addEventListener('submit',e=>{e.preventDefault();run(qin.value);qin.value=''});
+$('qchips').innerHTML=['select * from jobs;','select impact;','select * from side_projects;','start party;','select traffic;','drop table rohit;'].map(c=>`<button type="button">${c}</button>`).join('');
+$('qchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.textContent)});
+out.innerHTML=`<div class="meta">connected to rohit.db · 5 years of history loaded</div>`;run('select * from rohit;');live=1;
+
+function party(){fx('tada');sayTT('PARTY IN THE RICKSHAW!',5000);if(calm)return;const C=['#ff6b5e','#2438ff','#1f8a4c','#7a3cff','#0e1026','#d6336c'];let i=0;const go=()=>{document.body.style.background=C[i%6];confetti(Math.random()*innerWidth,innerHeight*.35,26);const k=['psst','ahem','tada','hunch'][i%4],d=document.createElement('div');d.innerHTML=M[k];Object.assign(d.style,{position:'fixed',top:'-120px',left:Math.random()*85+'%',width:'90px',zIndex:35,pointerEvents:'none'});document.body.appendChild(d);d.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+260}px) rotate(${Math.random()*500-250}deg)`}],{duration:2400,easing:'ease-in'}).onfinish=()=>d.remove();if(++i<9)setTimeout(go,1111);else document.body.style.background=curS.dataset.bg};go()}
+
+addEventListener('click',e=>{if(e.target.closest('a[href^="#"],#again'))RD.jump=performance.now()},true);
+/* ---------- fossils ---------- */
+const F=[['My 2020 homepage','old-home.html'],['Parkinson\'s from drawings','parkinsons.html'],['Drowsiness detection','Drowsiness.html'],['Face mask detector','DetectMask.html'],['Number plate recognition','carnumberplatedetection.html'],['Brain tumour extraction','BRAINTUMOR.html'],['Watermark generator','Watermark.html'],['FIFA 19 EDA','FifaEDA.html'],['Gym crowdedness','gymEda.html'],['Police FIR system','FIR.html'],['Player management','Player.html']];
+$('fossils').innerHTML=F.map(f=>`<a href="https://rohitdubey03.github.io/${f[1]}">${f[0]}</a>`).join('');
+
+/* ---------- tldr + copy ---------- */
+const td=$('tldr'),hb=$('hurry');const tog=on=>{td.classList.toggle('on',on);hb.setAttribute('aria-expanded',on)};
+hb.addEventListener('click',()=>tog(!td.classList.contains('on')));$('tldrX').addEventListener('click',()=>tog(false));
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('dubeyrohit1999@gmail.com');e.target.textContent='Copied ✓';fx('coin',5);confetti(e.clientX,e.clientY,26)}catch{e.target.textContent='Select the address above'}});
+
+/* ---------- gate ---------- */
+const gate=$('gate'),hold=$('hold'),fill=hold.querySelector('i'),gm=$('gmsg');
+addEventListener('pointermove',e=>{const f=$('fig');if(f&&!calm)f.style.setProperty('--mx',(e.clientX/innerWidth-.5)*50+'px')},{passive:true});
+const open=(msg,boom)=>{gateUp=false;root.classList.remove('gated');document.querySelector('main').inert=false;if(boom)fx('tada');if(boom)S.queries++;gm.textContent=msg;hold.disabled=$('skip').disabled=true;if(boom&&!calm)confetti(innerWidth/2,innerHeight/2,70);setTimeout(()=>{gate.classList.add('go');ss('gate','1');setTimeout(()=>gate.remove(),1000)},calm?200:900)};
+if(ss('gate')||new URLSearchParams(location.search).has('nogate'))gate.remove();
+else{gateUp=true;root.classList.add('gated');document.querySelector('main').inert=true;hold.addEventListener('contextmenu',e=>e.preventDefault());let t0=0,hr=0;const DUR=1300;
+ const start=e=>{e.preventDefault();if(hold.disabled)return;if(wantSound&&e.pointerType!=='touch')soundOn();t0=performance.now();gm.textContent='running hire rohit; ...';const st=t=>{const k=Math.min(1,(t-t0)/DUR);fill.style.width=k*100+'%';if(k<1)hr=requestAnimationFrame(st);else open('✓ 1 row affected. Welcome aboard.',true)};hr=requestAnimationFrame(st)};
+ const stop=()=>{if(hold.disabled)return;cancelAnimationFrame(hr);fill.style.transition='width .3s';fill.style.width='0';setTimeout(()=>fill.style.transition='',300);if(t0)gm.textContent='Query cancelled. Hold it all the way.';t0=0};
+ hold.addEventListener('pointerdown',start);hold.addEventListener('pointerup',stop);hold.addEventListener('pointerleave',stop);
+ hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});hold.addEventListener('keyup',stop);
+ $('skip').addEventListener('click',()=>open('Okay. Let me convince you.',false));}
+window.RD={jump:0,cur:()=>curS?curS.id:'',S,fx,calm,M,confetti,bub,sayTT,honk,svgT,tt,HK,paint,playing:false,get gated(){return gateUp}};
+}
+</script>
+<script src="traffic.js"></script>
+<script src="football.js"></script>
+</body>
 </html>
