@@ -15,7 +15,6 @@ const MOOD={
  uber:{ch:SLY,tn:SNEAK,k:.7,s:0,h:.7,c:.35,b:1.1,l:'pluck',cut:2200},
  amazon:{ch:SUN,tn:TUNE,k:1,s:1,h:1,c:1,b:1,l:'bell',cut:6500},
  linkby:{ch:SUN,tn:TUNE,k:1,s:1,h:1.2,c:.8,b:1.1,l:'pluck',cut:5000,up:2},
- traffic:{ch:SLY,tn:TUNE,k:1.2,s:1.1,h:1.4,c:.7,b:1.2,l:'brass',cut:6000,stomp:1,up:0},
  lab:{ch:SUN,tn:TUNE,k:1,s:1,h:1,c:.4,b:1,l:'chip',cut:7000},
  football:{ch:SUN,tn:TUNE,k:1.2,s:1,h:.4,c:.8,b:1,l:'brass',cut:4200,stomp:1},
  ooo:{ch:SUN,tn:TUNE,k:.5,s:0,h:.5,c:1.1,b:.8,l:'marimba',cut:2600},

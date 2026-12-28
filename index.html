@@ -116,12 +116,13 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #gate .hd{display:grid;place-items:center}
 .fig{position:relative;height:min(640px,80svh);aspect-ratio:456/1238}
 .fig img{position:absolute;max-width:none}.fig .bd{left:0;bottom:0;width:100%;height:auto}
-.fig .hw{left:43%;top:0;width:33.3%;transform-origin:50% 94%;animation:nod 3.2s ease-in-out infinite}
-.fig .hn{transform-origin:18% 10.6%;animation:hnd 3.4s ease-in-out infinite}
+.fig .hw{left:43%;top:0;width:33.3%;transform-origin:50% 94%;animation:bob 2s linear infinite}
+.fig .hn{transform-origin:18% 10.6%;animation:hnd 6.5s ease-in-out infinite}
 .fig .sh{translate:14px 8px}@media(max-width:760px){.fig .sh{translate:7px 4px}}
-@keyframes hnd{0%,52%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(-13deg)}16%,32%,46%{transform:rotate(12deg)}}
+@keyframes hnd{0%,58%,100%{transform:rotate(0)}10%,30%,48%{transform:rotate(-12deg)}20%,40%{transform:rotate(9deg)}}
 .fig .in2{position:absolute;inset:0}
-@keyframes nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+/* the head holds a pose for about a second, then flips to the other side */
+@keyframes bob{0%{rotate:-6deg}45%{rotate:-5.2deg}50%{rotate:7deg}95%{rotate:6.2deg}100%{rotate:-6deg}}
 @media(max-width:760px){#gate{padding-block:24px}#gate .in{gap:14px}#gate .hd{order:-1}.fig{height:min(300px,34svh)}#gate h1{font-size:38px}#gate p{margin:8px 0;font-size:16px}#gate .btns{margin-top:14px}}
 @media(max-height:560px){#gate .hd{display:none}}
 </style>
@@ -148,7 +149,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #ttb::after{content:"";position:absolute;left:24px;top:100%;border:8px solid transparent;border-top-color:var(--dark)}
 #ttb.pop{animation:bp .4s cubic-bezier(.2,1.6,.4,1)}
 @media(max-width:600px){#ttb{white-space:normal;width:max-content;max-width:62vw;font-size:13px}}
-#ttHead{transform-box:fill-box;transform-origin:50% 95%}
+#ttHead{transform-box:fill-box;transform-origin:50% 95%;animation:bob 2s linear infinite}
 #ttb.r{left:auto;right:10%}#ttb.r::after{left:auto;right:24px}
 @keyframes bp{from{transform:scale(.5)}}
 #sky{position:fixed;left:0;right:0;bottom:calc(var(--g) - 4px);height:clamp(86px,13.5vw,168px);z-index:1;background:currentColor;opacity:.13;pointer-events:none;-webkit-mask-image:url(img/a-sky.webp);mask-image:url(img/a-sky.webp);-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}
@@ -187,7 +188,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 .game .cor{position:absolute;right:12px;bottom:12px;background:var(--gold)}
 .game #matchX{right:auto;left:12px}@media(max-width:760px){#matchX span{display:none}#matchX::before{content:"✕"}#challan{top:auto;bottom:calc(var(--g) + 10px);padding:10px 14px;font-size:13px}#challan dl{margin:6px 0;padding:4px 0}#challan p{display:none}#challan i{margin-top:0}#challan b{font-size:16px}}
 .say{font-weight:700;min-height:52px;margin:14px 0 0;font-size:17px;max-width:70ch}
-#rush{height:clamp(330px,40vw,470px)}#stad{height:clamp(400px,46vw,580px)}
+#stad{height:clamp(400px,46vw,580px)}
 .puff{position:fixed;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.35;z-index:21;pointer-events:none}
 .nimbu{transform-box:fill-box;transform-origin:50% 0;animation:nim 1.4s ease-in-out infinite}@keyframes nim{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
 .wh{transform-box:fill-box;transform-origin:center}
@@ -314,16 +315,6 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
   </div>
 </section>
 
-<section class="scene" id="traffic" data-bg="#ff7a45" data-ink="#0e1026" data-acc="#ffffff" data-say="Rush hour. Hold on to something.">
-  <div class="wrap">
-    <div class="stop">diversion · the job market</div>
-    <h2>The <em class="s">rush hour.</em></h2>
-    <p class="p">Every analyst drives through this. Dodge the ad hoc requests and the legacy ETL, collect chai and passing dbt runs, and reach the office in 35 seconds. Honk to clear your lane. The cow does not respond to honking.</p>
-    <div class="game"><canvas id="rush" tabindex="0" aria-label="Rush hour driving game. Up and down arrows change lane, space honks."></canvas><button class="btn mid" id="rushGo">Start driving</button><button class="btn cor" id="rushH" hidden>HORN</button></div>
-    <p class="say" id="rushM" aria-live="polite">Three rickshaws, 35 seconds, no indicators.</p>
-  </div>
-</section>
-
 <style>
 #lab .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
 #lab .ctl{display:flex;gap:8px;align-items:center}
@@ -366,11 +357,14 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 </section>
 
 <style>
-#football{display:block}#football::before{content:"";position:absolute;inset:56.3vw 0 0;background:repeating-linear-gradient(90deg,#ffffff0b 0 90px,transparent 90px 180px);pointer-events:none}
+#football{--sb:clamp(90px,14vw,190px);--gh:max(56.3vw,350px);display:block}
+/* page sky, then the stand, then its own pitch running on into the page */
+#football::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--sb) + 2px);background:linear-gradient(180deg,#439afc00,#439afc 85%);pointer-events:none}
+#football::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(var(--sb) + var(--gh) - 2px);height:min(100svh,60%);background:linear-gradient(180deg,#1f8a4c 70%,#1f8a4c00);pointer-events:none}
 #football .wrap{position:relative}
-#ground{position:absolute;left:0;right:0;top:0;height:56.3vw;background:linear-gradient(180deg,transparent 58%,#1f8a4ce0 80%,#1f8a4c 97%),url(img/lufc-stand.webp) 50% 0/100% auto no-repeat}
-#football.scene{padding-top:41vw}
-@media(max-width:880px){#ground{height:max(56.3vw,350px);background-size:auto,auto max(56.3vw,350px);background-position:0 0,46% 0}#football.scene{padding-top:max(43vw,275px)}}
+#ground{position:absolute;left:0;right:0;top:var(--sb);height:var(--gh);background:#439afc url(img/lufc-stand.webp) 50% 0/auto 100% no-repeat}
+#football.scene{padding-top:calc(var(--sb) + var(--gh)*.945);scroll-margin-top:calc(var(--gh)*-.57)}
+@media(max-width:880px){#ground{background-position:46% 0}}
 #gcred{position:relative;font-size:13px;margin:26px 0 0;opacity:.85}
 #pcard{--x:30%;--y:20%;position:relative;width:min(330px,100%);margin:0 auto;border-radius:26px;padding:16px;color:var(--dark);background:linear-gradient(150deg,#fff6c9,#ffcf1c 40%,#ff9d2e 75%,#fff0a8);border:4px solid var(--dark);box-shadow:10px 10px 0 var(--dark);rotate:3deg;transition:transform .15s;overflow:hidden}
 #pcard::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#fff9,transparent 34%),repeating-linear-gradient(115deg,#ff6bd61f 0 14px,#6bffea1f 14px 28px,#fff36b1f 28px 42px);background-position:0 0,var(--x) var(--y);mix-blend-mode:screen;pointer-events:none}
@@ -387,7 +381,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #tacL button[aria-current=true]{background:#c6f432;color:var(--dark);transform:translateX(-6px)}
 #football h3.h{font-size:clamp(26px,3.4vw,44px);margin-top:64px}
 </style>
-<section class="scene" id="football" data-bg="#1f8a4c" data-ink="#ffffff" data-acc="#c6f432" data-say="Elland Road! Everyone out, bring a scarf."><div id="ground" role="img" aria-label="Illustration of a packed Leeds United stand with flags and a Marching On Together banner"></div>
+<section class="scene" id="football" data-bg="#439afc" data-ink="#ffffff" data-acc="#c6f432" data-say="Elland Road! Everyone out, bring a scarf."><div id="ground" role="img" aria-label="Illustration of a packed Leeds United stand with flags and a Marching On Together banner"></div>
   <div class="wrap">
     <div class="two">
       <div>
@@ -542,7 +536,7 @@ const ss=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStora
 
 /* ---------- ride stats, sound, fare ---------- */
 const HK={honk:[],drive:[],stop:[]};
-const S={fines:0,challans:0,rush:0,match:'',kicks:0,saves:0,px:0,honks:0,tips:0,caught:0,listings:0,goals:0,thrown:0,pokes:0,queries:0};
+const S={fines:0,challans:0,match:'',kicks:0,saves:0,px:0,honks:0,tips:0,caught:0,listings:0,goals:0,thrown:0,pokes:0,queries:0};
 const fx=(k,a)=>window.Snd?.fx(k,a);
 const fare=()=>30+S.px/90+S.tips*10+S.fines;
 const paint=()=>{$('fare').textContent='₹'+fare().toFixed(2)};
@@ -668,7 +662,7 @@ dG.addEventListener('click',()=>{if(dOn===2)return;if(!dOn){dOn=1;dN=0;dY.style.
 
 /* ---------- scenes ---------- */
 const scenes=[...document.querySelectorAll('.scene')];
-const gotIn={};let gateUp=false,rcT=0;
+const gotIn={};let fbg='';let gateUp=false,rcT=0;
 function enter(s){if(curS===s)return;curS=s;const d=s.dataset;document.body.style.background=d.bg;document.body.style.color=d.ink;root.style.setProperty('--acc',d.acc);sayTT(d.say);window.Snd?.mood(s.id);air(s.id);document.querySelectorAll('#marks button').forEach((b,i)=>{b.classList.toggle('at',scenes[i]===s);b.classList.toggle('was',i<scenes.indexOf(s))});
  const id=s.id,ord=['uber','amazon','linkby'];ord.forEach((o,i)=>{if(scenes.findIndex(x=>x.id===id)>=scenes.findIndex(x=>x.id===o)){const c=$('c'+(i+1));if(!c.classList.contains('in')){c.classList.add('in');setTimeout(()=>fx('thud'),320)}}});
  if(scenes.findIndex(x=>x.id===id)>=scenes.findIndex(x=>x.id==='lab'))P.forEach((p,i)=>{if(!gotIn[p.k]){gotIn[p.k]=1;setTimeout(()=>{$('p-'+p.k).classList.add('in');fx('pop')},calm?0:300+i*350)}});
@@ -678,12 +672,14 @@ function enter(s){if(curS===s)return;curS=s;const d=s.dataset;document.body.styl
  clearInterval(rcT);if(id==='bts'){receipt();rcT=setInterval(receipt,700)}
  if(id==='linkby')document.querySelectorAll('#race [data-w]').forEach((b,i)=>{b.style.transition=calm?'none':`width ${1.2+i*.1}s cubic-bezier(.2,.9,.3,1) ${i*.25}s`;b.style.width=b.dataset.w+'%'})}
 /* the stop under the middle of the screen is the current one, however tall it is */
-const find=()=>{const m=innerHeight*.5;let c=scenes[0];for(const s of scenes)if(s.getBoundingClientRect().top<=m)c=s;enter(c)};
+const find=()=>{const m=innerHeight*.5;let c=scenes[0];for(const s of scenes)if(s.getBoundingClientRect().top<=m)c=s;enter(c);
+ /* football: sky while the stand is up, grass once its pitch passes mid-screen */
+ if(c.id==='football'){const b=$('ground').getBoundingClientRect().bottom<=m+40?'#1f8a4c':c.dataset.bg;if(b!==fbg)document.body.style.background=fbg=b}else fbg=''};
 
 /* ---------- skyline and weather ---------- */
 const cv=$('air'),cx=cv.getContext('2d');let bits=[],aK='',dpr=1,aRun=0;
 /* kind: glyphs, fall speed, sway, size, alpha */
-const AIR={home:{g:['+','%','#','$'],v:-.25,w:.4,z:22,a:.22,n:18},uber:{rain:1,v:9,n:60,a:.28},amazon:{box:['#2438ff','#ff6b5e','#fff'],v:.9,w:.5,z:16,a:.6,n:12},linkby:{g:['0','1','∑','⨝'],v:.7,w:.2,z:20,a:.25,n:22},traffic:{g:['♪','!','♫','!!'],v:-.9,w:1.1,z:24,a:.4,n:20},lab:{g:['★','✦','♥','♪'],v:-.4,w:.7,z:22,a:.4,n:18},football:{box:['#fff','#c6f432','#ffb81c'],v:1.3,w:1.2,z:8,a:.55,n:26},ooo:{g:['✈','☁','☀','♪'],v:-.2,w:1.4,z:30,a:.45,n:11},query:{dot:'#8ff0c4',v:-.15,w:1.1,z:3,a:.8,n:26},contact:{box:['#ffb81c','#8ff0c4','#ff6b5e','#fff'],v:1,w:1.4,z:9,a:.6,n:26},bts:{g:['∫','{ }','π','01'],v:-.2,w:.3,z:22,a:.18,n:12}};
+const AIR={home:{g:['+','%','#','$'],v:-.25,w:.4,z:22,a:.22,n:18},uber:{rain:1,v:9,n:60,a:.28},amazon:{box:['#2438ff','#ff6b5e','#fff'],v:.9,w:.5,z:16,a:.6,n:12},linkby:{g:['0','1','∑','⨝'],v:.7,w:.2,z:20,a:.25,n:22},lab:{g:['★','✦','♥','♪'],v:-.4,w:.7,z:22,a:.4,n:18},football:{box:['#fff','#c6f432','#ffb81c'],v:1.3,w:1.2,z:8,a:.55,n:26},ooo:{g:['✈','☁','☀','♪'],v:-.2,w:1.4,z:30,a:.45,n:11},query:{dot:'#8ff0c4',v:-.15,w:1.1,z:3,a:.8,n:26},contact:{box:['#ffb81c','#8ff0c4','#ff6b5e','#fff'],v:1,w:1.4,z:9,a:.6,n:26},bts:{g:['∫','{ }','π','01'],v:-.2,w:.3,z:22,a:.18,n:12}};
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
 function air(k){if(k===aK)return;aK=k;const A=AIR[k],n=Math.ceil(A.n*(innerWidth<700?.55:1));bits=Array.from({length:n},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.6+Math.random()*.8,p:Math.random()*6.3,i}));if(!calm&&!aRun){aRun=1;requestAnimationFrame(wind)}else if(calm)wind(0)}
 function wind(t){const A=AIR[aK],W=innerWidth,H=innerHeight;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.globalAlpha=A.a;cx.textAlign='center';const ink=curS?curS.dataset.ink:'#fff';
@@ -694,7 +690,7 @@ function wind(t){const A=AIR[aK],W=innerWidth,H=innerHeight;cx.setTransform(dpr,
  if(!calm)requestAnimationFrame(wind)}
 
 /* ---------- road: stops to jump to, tips to collect ---------- */
-const NAMES=['Start','Uber','Amazon','Linkby','Rush hour','The lab','Football','Out of office','Query me','Contact','Receipt'];
+const NAMES=['Start','Uber','Amazon','Linkby','The lab','Football','Out of office','Query me','Contact','Receipt'];
 $('marks').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" aria-label="Go to ${n}"><span>${n}</span></button>`).join('');
 $('marks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){auto(false);RD.jump=performance.now();scenes[+b.dataset.i].scrollIntoView();fx('pop')}});
 const TIPS=Array.from({length:16},(_,i)=>.035+i*.0605),tipEl=TIPS.map(()=>{const i=document.createElement('i');i.className='tip';$('tips').appendChild(i);return i});let maxP=0;
@@ -725,11 +721,11 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.close
 addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))gas=0});addEventListener('blur',()=>gas=0);
 
 /* everyone nods along to the beat */
-if(window.Snd&&!calm)Snd.onBeat(b=>{$('ttHead').animate([{transform:'translateY(0)'},{transform:'translateY(5px) rotate(4deg)'},{transform:'translateY(0)'}],{duration:260});svgT.animate([{scale:'1 1'},{scale:'1.02 .965'},{scale:'1 1'}],{duration:300,easing:'ease-out'});document.querySelectorAll('.pass.in').forEach((p,i)=>{if((b+i)%2)p.animate([{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:300,easing:'ease-out'})})});
+if(window.Snd&&!calm)Snd.onBeat(b=>{$('ttHead').animate([{transform:'translateY(0)'},{transform:'translateY(4px)'},{transform:'translateY(0)'}],{duration:260});svgT.animate([{scale:'1 1'},{scale:'1.02 .965'},{scale:'1 1'}],{duration:300,easing:'ease-out'});document.querySelectorAll('.pass.in').forEach((p,i)=>{if((b+i)%2)p.animate([{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:300,easing:'ease-out'})})});
 
 /* ---------- receipt ---------- */
 let printed=0;
-function receipt(){const rows=[['Distance scrolled',(S.px/3800).toFixed(1)+' m'],['Tips collected',`${S.tips} of ${TIPS.length}`],['Honks',S.honks],['Fraudsters caught',S.caught],['Listings fixed',S.listings],['Shootout',S.match||'not played'],['Rush hour',S.rush?S.rush+' s':'took the bypass'],['Fines paid',S.fines?'₹'+S.fines:'none'],['Things thrown',S.thrown],['Creatures poked',S.pokes],['Queries run',S.queries]];
+function receipt(){const rows=[['Distance scrolled',(S.px/3800).toFixed(1)+' m'],['Tips collected',`${S.tips} of ${TIPS.length}`],['Honks',S.honks],['Fraudsters caught',S.caught],['Listings fixed',S.listings],['Shootout',S.match||'not played'],['Fines paid',S.fines?'₹'+S.fines:'none'],['Things thrown',S.thrown],['Creatures poked',S.pokes],['Queries run',S.queries]];
  const no=S.honks>8?'Passenger rating: loud':S.match.startsWith('won')?'Passenger rating: match winner':S.fines>=500?'Passenger rating: wanted by the RTO':S.caught>=10?'Passenger rating: suspicious':S.thrown>=6?'Passenger rating: chaotic':'Passenger rating: five stars';
  $('rc').innerHTML=`<h3>ROHIT RICKSHAW CO.</h3><p>${new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><div class="tot"><span>TOTAL</span><span>₹${fare().toFixed(2)}</span></div><p style="margin-top:8px">or 1 interview, same thing</p><p style="margin-top:8px">${no}</p>`;
  if(!printed){printed=1;fx('print');setTimeout(()=>fx('cash'),900);if(!calm){$('rc').classList.add('pr');setTimeout(()=>$('rc').classList.remove('pr'),1050)}}}
