@@ -74,6 +74,12 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 </nav>
 
 <style>
+/* mailto does nothing without an email app, so email buttons offer a choice */
+#mail{border:3px solid var(--dark);border-radius:22px;background:#fff;color:var(--dark);padding:26px;width:min(400px,calc(100vw - 32px));box-shadow:5px 5px 0 var(--dark)}#mail::backdrop{background:#0e1026b3}
+#mail h3{font-size:21px;margin:0 40px 4px 0}#mail p{margin:0 0 16px;font-weight:600;overflow-wrap:anywhere}
+#mail .o{display:grid;grid-template-columns:1fr 1fr;gap:10px}#mail .o>*{display:grid;place-items:center;min-height:50px;border:2px solid var(--dark);border-radius:14px;background:#fff;color:var(--dark);font:700 16px Inter,sans-serif;text-decoration:none;text-align:center;padding:6px}
+#mail .o>:first-child{background:var(--gold)}#mail .o>:hover{background:var(--mint)}
+#mail .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px}
 #tldr{position:fixed;right:16px;top:84px;z-index:40;width:min(430px,calc(100vw - 32px));background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:22px;padding:22px 24px;box-shadow:4px 4px 0 var(--dark);transform:translateY(-20px) scale(.9);opacity:0;visibility:hidden;transition:.35s cubic-bezier(.2,1.5,.4,1)}
 #tldr.on{transform:none;opacity:1;visibility:visible}
 #tldr h3{font-size:20px;margin-bottom:10px}
@@ -469,7 +475,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
       </div>
       <ul>
         <li><a href="mailto:dubeyrohit1999@gmail.com" class="big">dubeyrohit1999@gmail.com</a></li>
-        <li style="display:flex;flex-wrap:wrap;gap:12px"><button id="copy">Copy email</button><a href="https://www.linkedin.com/in/rohitdubey1999/">LinkedIn ↗</a><a href="https://github.com/rohitdubey03">GitHub ↗</a><a href="https://cleansheets.club/">cleansheets ↗</a></li>
+        <li style="display:flex;flex-wrap:wrap;gap:12px"><button id="copy">Copy email</button><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rohitdubey1999/">LinkedIn ↗</a><a target="_blank" rel="noopener" href="https://github.com/rohitdubey03">GitHub ↗</a><a target="_blank" rel="noopener" href="https://cleansheets.club/">cleansheets ↗</a></li>
       </ul>
     </div>
     <div class="port"><img src="img/night.webp" alt="Rohit standing on a neon-lit street in Bangkok at night"></div>
@@ -505,6 +511,8 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
   </div>
 </section>
 </main>
+<dialog id="mail" aria-labelledby="mailH"><button class="x" aria-label="Close">×</button><h3 id="mailH">Write to Rohit</h3><p>dubeyrohit1999@gmail.com</p>
+  <div class="o"><a id="mG" target="_blank" rel="noopener">Gmail</a><a id="mO" target="_blank" rel="noopener">Outlook</a><a id="mA">Email app</a><button id="mC">Copy address</button></div></dialog>
 
 <script src="audio.js"></script>
 <script>
@@ -708,6 +716,11 @@ $('fossils').innerHTML=F.map(f=>`<a href="https://rohitdubey03.github.io/${f[1]}
 /* ---------- tldr + copy ---------- */
 const td=$('tldr'),hb=$('hurry');const tog=on=>{td.classList.toggle('on',on);hb.setAttribute('aria-expanded',on)};
 hb.addEventListener('click',()=>tog(!td.classList.contains('on')));$('tldrX').addEventListener('click',()=>tog(false));
+const ML=$('mail');
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const su=encodeURIComponent(new URL(a.href).searchParams.get('subject')||'Hello Rohit'),to='dubeyrohit1999@gmail.com';
+ $('mG').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}`;$('mO').href=`https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${su}`;$('mA').href=`mailto:${to}?subject=${su}`;$('mC').textContent='Copy address';auto(false);ML.showModal();fx('pop')}));
+ML.addEventListener('click',e=>{if(e.target===ML||e.target.closest('.x,a'))ML.close()});
+$('mC').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('dubeyrohit1999@gmail.com');$('mC').textContent='Copied ✓';fx('coin',5)}catch{getSelection().selectAllChildren(ML.querySelector('p'));$('mC').textContent='Selected above'}});
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('dubeyrohit1999@gmail.com');e.target.textContent='Copied ✓';fx('coin',5);confetti(e.clientX,e.clientY,26)}catch{e.target.textContent='Select the address above'}});
 
 /* ---------- gate ---------- */
