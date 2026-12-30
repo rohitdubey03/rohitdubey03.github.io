@@ -323,7 +323,8 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 .card .one{font-weight:800;font-size:17px}
 .card p{margin:0}
 .card .shot{perspective:900px}
-.card .shot img{border-radius:14px;border:2px solid var(--dark);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s;width:100%;max-height:240px;object-fit:cover;object-position:top}
+.card .shot img{border-radius:14px;border:2px solid var(--dark);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s;width:100%;aspect-ratio:2.1;object-fit:cover;object-position:top}
+@media(max-width:720px){.card .shot img{aspect-ratio:1.69}}
 .card .tags{display:flex;flex-wrap:wrap;gap:6px}
 .card .tags span{background:#0e10261a;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:600}
 .card .go{font-weight:800;align-self:flex-start;border-bottom:2px solid;text-decoration:none}
@@ -544,7 +545,7 @@ tada:`<svg viewBox="0 0 120 110"><path d="M24 100L52 26l42 62z" fill="#ffb81c" s
 hunch:`<svg viewBox="0 0 120 110"><path d="M24 98V54c0-22 16-38 36-38s36 16 36 38v44l-12-8-12 8-12-8-12 8-12-8z" fill="#fff" stroke="#0e1026" stroke-width="3" stroke-linejoin="round"/>${eyes(48,56,72,56,11,1)}</svg>`};
 const P=[
 {k:'psst',c:'#8ff0c4',img:'shot-psst.webp',one:'Whispers answers during your browser calls.',p:'Live transcript of Google Meet and other browser calls. Questions go to the chat AI you already use, so there is no API key to buy, and answers appear beside your camera.',tags:['Chrome extension','Live transcription','Answer bank'],st:'v6.5 · shared with friends',say:'psst… say "it depends", then explain'},
-{k:'ahem',c:'#ffb81c',img:'shot-ahem.webp',one:'Gmail tracking that remembers whose turn it is.',p:'Opens, clicks and tracked PDFs, plus promises you made, threads waiting on you, follow-ups paced to how you actually reply and a calm morning brief. A golden frog keeps watch over the lake.',tags:['Chrome extension','Gmail','Follow-ups'],st:'in active build',say:'ahem. they opened it 3 times'},
+{k:'ahem',c:'#ffb81c',img:'ahem-lake.webp',one:'Gmail tracking that remembers whose turn it is.',p:'Opens, clicks and tracked PDFs, plus promises you made, threads waiting on you, follow-ups paced to how you actually reply and a calm morning brief. A golden frog keeps watch over the lake.',tags:['Chrome extension','Gmail','Follow-ups'],st:'in active build',say:'ahem. they opened it 3 times'},
 {k:'tada',c:'#ff8f84',img:'shot-tada.webp',one:'A job hunt that runs itself while you sleep.',p:'Scans thousands of postings against your own rules, scores the fit, checks official visa sponsor registers and flags anything posted since yesterday. Then it syncs everything to a Google Sheet.',tags:['Chrome extension','Visa check','Open source'],st:'open source',say:'tada! 7 new matches',href:'https://github.com/rohitdubey03/tada',go:'See the code'},
 {k:'hunch',c:'#c6f432',img:'shot-hunch.webp',one:'Fantasy Premier League, tested before trusted.',p:'Backtests your gut feelings against past gameweeks and ranks transfers and chips by their odds of a top-10 overall finish. Evidence first. Also happy to tell you to do nothing.',tags:['Chrome extension','Backtesting','Season planner'],st:'v2 · private beta',say:'hold. the data says wait'}];
 const tag=(k,cls,extra='')=>M[k].replace('<svg',`<svg class="${cls}" data-k="${k}" role="button" tabindex="0" aria-label="${k} mascot" ${extra}`);
