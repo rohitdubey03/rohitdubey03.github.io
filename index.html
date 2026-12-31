@@ -134,14 +134,16 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 @media(max-width:760px) and (max-height:740px){#gate h1{font-size:32px}#gate .btns button{padding:12px 18px;font-size:15px}}
 #gate .fig{--h:min(640px,80svh);height:var(--h);position:relative;left:-64px}
 /* the bubble hangs off the corner of the mouth (69%, 10.4% of the figure); --gx/--gy is how far away it sits */
-.think{--gx:calc(var(--h)*.066);--gy:27px;--b:3px;position:absolute;left:calc(69% + var(--gx));bottom:calc(89.6% + var(--gy));z-index:3;width:max-content;max-width:212px;background:#fff;color:var(--dark);border:var(--b) solid var(--dark);border-radius:36px;padding:12px 22px;font:700 16px/1.35 Inter,sans-serif;text-align:center;text-wrap:balance;animation:thk .5s 1s cubic-bezier(.2,1.6,.4,1) both paused;transform-origin:calc(var(--gx)*-1) calc(100% + var(--gy))}
-.think svg{position:absolute;left:calc(var(--gx)*-1 - var(--b));top:calc(100% + var(--b)/2);width:calc(var(--gx) + 72px);height:calc(var(--gy) + var(--b)/2);overflow:visible}
-.think path{fill:none;stroke:var(--dark);stroke-width:var(--b);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.think{--gx:calc(var(--h)*.054);--gy:22px;--d1:21px;--d2:14px;--k:3px;--b:3px;position:absolute;left:calc(69% + var(--gx));bottom:calc(89.6% + var(--gy));z-index:3;width:max-content;max-width:212px;background:#fff;color:var(--dark);border:var(--b) solid var(--dark);border-radius:36px;padding:12px 22px;font:700 16px/1.35 Inter,sans-serif;text-align:center;text-wrap:balance;animation:thk .5s 1s cubic-bezier(.2,1.6,.4,1) both paused;transform-origin:calc(var(--gx)*-1) calc(100% + var(--gy))}
+.think::before,.think::after{content:"";position:absolute;box-sizing:border-box;background:#fff;border:var(--b) solid var(--dark);border-radius:50%;translate:-50% -50%}
+/* two dots from the bubble down to the mouth */
+.think::before{width:var(--d1);height:var(--d1);left:calc(var(--k) - var(--b));top:calc(100% + var(--b) - 1px)}
+.think::after{width:var(--d2);height:var(--d2);left:calc(var(--gx)*-1 + var(--d2)*.3 - var(--b));top:calc(100% + var(--b) + var(--gy) - 1px)}
 .rdy .think{animation-play-state:running}
 @keyframes thk{from{opacity:0;transform:scale(.3)}}
 @media(min-width:761px) and (max-width:1140px){#gate .fig{--h:min(560px,66svh);left:-30px}.think{max-width:128px;padding:10px 12px;font-size:14px;border-radius:30px}}
 @media(min-width:761px) and (max-width:900px){#gate .fig{--h:min(480px,60svh);left:-46px}}
-@media(max-width:760px){#gate .fig{--h:min(300px,34svh);left:-48px}.think{--gy:16px;--b:2.5px;font-size:13px;max-width:142px;padding:8px 14px;border-radius:27px}.think svg{width:calc(var(--gx) + 54px)}}
+@media(max-width:760px){#gate .fig{--h:min(300px,34svh);left:-48px}.think{--gy:14px;--d1:14px;--d2:9px;--k:3px;--b:2.5px;font-size:13px;max-width:142px;padding:8px 14px;border-radius:27px}}
 @media(max-width:760px) and (max-height:740px){#gate .fig{--h:25svh}}
 @media(prefers-reduced-motion:reduce){.think{animation:none}}
 @media(max-height:560px){#gate .hd{display:none}}
@@ -155,7 +157,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
       <div class="btns"><button id="hold"><i></i><span id="holdT">Hold to whisper</span></button><button id="skip">Skip</button></div>
       <p id="gmsg" aria-live="polite"></p>
     </div>
-    <div class="hd"><div class="fig" id="fig" role="img" aria-label="Rohit in a khaki rickshaw driver's shirt, holding chai and waving. He is thinking: you'll say it by the end anyway."><div class="think" aria-hidden="true">You'll say it by the end anyway.<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M69 -14V0Q48 50 0 100Q74 82 98 0V-14Z" style="stroke:none;fill:#fff"/><path d="M69 0Q48 50 0 100Q74 82 98 0"/></svg></div><div class="in2"><img class="bd sh p1" src="img/rb-body-sh.webp" alt=""><img class="bd sh p2" src="img/rb-body2-sh.webp" alt=""><img class="bd hn sh" src="img/rb-hand-sh.webp" alt=""><img class="hw sh" src="img/head-sh.webp" alt=""><img class="bd p1" src="img/rb-body.webp" alt=""><img class="bd p2" src="img/rb-body2.webp" alt=""><img class="bd hn" src="img/rb-hand.webp" alt=""><img class="hw" src="img/head-clean.webp" alt=""></div></div></div>
+    <div class="hd"><div class="fig" id="fig" role="img" aria-label="Rohit in a khaki rickshaw driver's shirt, holding chai and waving. He is thinking: you'll say it by the end anyway."><div class="think" aria-hidden="true">You'll say it by the end anyway.</div><div class="in2"><img class="bd sh p1" src="img/rb-body-sh.webp" alt=""><img class="bd sh p2" src="img/rb-body2-sh.webp" alt=""><img class="bd hn sh" src="img/rb-hand-sh.webp" alt=""><img class="hw sh" src="img/head-sh.webp" alt=""><img class="bd p1" src="img/rb-body.webp" alt=""><img class="bd p2" src="img/rb-body2.webp" alt=""><img class="bd hn" src="img/rb-hand.webp" alt=""><img class="hw" src="img/head-clean.webp" alt=""></div></div></div>
   </div>
 </div>
 
