@@ -116,7 +116,7 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 #hold::before{content:"";position:relative;z-index:1;display:inline-block;width:18px;height:22px;margin-right:10px;vertical-align:-5px;background:currentColor;-webkit-mask:var(--mic) center/contain no-repeat;mask:var(--mic) center/contain no-repeat;--mic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Crect x='5.5' y='0' width='7' height='13' rx='3.5'/%3E%3Cpath d='M1.5 9.5v1a7.5 7.5 0 0 0 15 0v-1M9 18v4M5 21h8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
 #hold.novoice::before{display:none}
 #hold.ear{background:var(--coral);color:var(--dark);animation:ear 1.1s ease-out infinite}@keyframes ear{from{outline:0 solid #ff6b5ecc;outline-offset:0}to{outline:16px solid #ff6b5e00;outline-offset:6px}}
-#gate #gnote{font-size:14px;opacity:.75;max-width:46ch;margin-top:10px}#gmsg{overflow-wrap:anywhere}
+#gmsg{overflow-wrap:anywhere}
 #gmsg{font:600 15px "JetBrains Mono",monospace;min-height:24px;color:var(--cob)}
 #gate .hd{display:grid;place-items:center}
 .fig{position:relative;height:min(640px,80svh);aspect-ratio:456/1238}
@@ -130,20 +130,32 @@ nav a.pill:hover,nav button:hover{transform:rotate(-3deg) scale(1.05)}
 /* hold for a second, cut to the other tilt, hold */
 @keyframes bob{0%,49.99%{rotate:-6deg}50%,100%{rotate:7deg}}
 @media(max-width:760px){#gate{padding-block:24px}#gate .in{gap:14px}#gate .hd{order:-1}.fig{height:min(300px,34svh)}#gate h1{font-size:38px}#gate p{margin:8px 0;font-size:16px}#gate .btns{margin-top:14px}}
+@media(max-width:760px){#gate code{font-size:14px;padding:4px 8px}}
+@media(max-width:760px) and (max-height:740px){#gate .fig{height:25svh}#gate h1{font-size:32px}#gate .btns button{padding:12px 18px;font-size:15px}}
+#gate .fig{position:relative;left:-64px}
+.think{position:absolute;left:84%;top:-5%;width:max-content;max-width:212px;z-index:3;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:40px;padding:12px 22px;font:700 16px/1.35 Inter,sans-serif;text-align:center;text-wrap:balance;animation:thk .5s 1s cubic-bezier(.2,1.6,.4,1) both paused;transform-origin:0 100%}
+.think::before,.think::after{content:"";position:absolute;background:#fff;border:3px solid var(--dark);border-radius:50%}
+.think::before{width:20px;height:20px;left:6px;bottom:-17px}
+.think::after{width:12px;height:12px;left:-10px;bottom:-25px}
+.rdy .think{animation-play-state:running}
+@keyframes thk{from{opacity:0;transform:scale(.6)}}
+@media(max-width:760px){#gate .fig{left:-48px}.think{font-size:13px;max-width:142px;padding:8px 14px;border-width:2.5px;border-radius:28px}.think::before{width:15px;height:15px;bottom:-13px;border-width:2.5px}.think::after{width:9px;height:9px;left:-7px;bottom:-19px;border-width:2.5px}}
+@media(min-width:761px) and (max-width:1140px){#gate .fig{left:-24px;height:min(560px,66svh)}.think{left:50%;top:-88px;max-width:190px;padding:10px 18px;font-size:15px}}
+@media(min-width:761px) and (max-width:900px){.think{left:24%}#gate .fig{left:-30px}}
+@media(max-width:760px) and (max-height:740px){.think{left:108%}}
+@media(prefers-reduced-motion:reduce){.think{animation:none}}
 @media(max-height:560px){#gate .hd{display:none}}
 </style>
 <div id="gate" role="dialog" aria-label="Enter the site">
   <div class="in">
     <div>
-      <p style="font-family:'JetBrains Mono',monospace;font-weight:600;margin:0">You'll say it by the end anyway.</p>
       <h1>Hey recruiter,</h1>
       <p>meet your next analyst. <em class="s" style="color:var(--coral)">Probably.</em></p>
       <p id="gask">Whisper <code>Rohit, you're hired.</code> to get in.</p>
       <div class="btns"><button id="hold"><i></i><span id="holdT">Hold to whisper</span></button><button id="skip">Skip</button></div>
       <p id="gmsg" aria-live="polite"></p>
-      <p id="gnote">Your browser turns your voice into text. This site records nothing. After this, sound on: there is a soundtrack.</p>
     </div>
-    <div class="hd"><div class="fig" id="fig" role="img" aria-label="Rohit in a khaki rickshaw driver's shirt, holding chai and waving"><div class="in2"><img class="bd sh p1" src="img/rb-body-sh.webp" alt=""><img class="bd sh p2" src="img/rb-body2-sh.webp" alt=""><img class="bd hn sh" src="img/rb-hand-sh.webp" alt=""><img class="hw sh" src="img/head-sh.webp" alt=""><img class="bd p1" src="img/rb-body.webp" alt=""><img class="bd p2" src="img/rb-body2.webp" alt=""><img class="bd hn" src="img/rb-hand.webp" alt=""><img class="hw" src="img/head-clean.webp" alt=""></div></div></div>
+    <div class="hd"><div class="fig" id="fig" role="img" aria-label="Rohit in a khaki rickshaw driver's shirt, holding chai and waving. He is thinking: you'll say it by the end anyway."><div class="think" aria-hidden="true">You'll say it by the end anyway.</div><div class="in2"><img class="bd sh p1" src="img/rb-body-sh.webp" alt=""><img class="bd sh p2" src="img/rb-body2-sh.webp" alt=""><img class="bd hn sh" src="img/rb-hand-sh.webp" alt=""><img class="hw sh" src="img/head-sh.webp" alt=""><img class="bd p1" src="img/rb-body.webp" alt=""><img class="bd p2" src="img/rb-body2.webp" alt=""><img class="bd hn" src="img/rb-hand.webp" alt=""><img class="hw" src="img/head-clean.webp" alt=""></div></div></div>
   </div>
 </div>
 
@@ -725,6 +737,7 @@ $('mC').addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('dubeyrohit1999@gmail.com');e.target.textContent='Copied ✓';fx('coin',5);confetti(e.clientX,e.clientY,26)}catch{e.target.textContent='Select the address above'}});
 
 /* ---------- gate ---------- */
+{const g=$('gate'),r=()=>g&&g.classList.add('rdy');document.readyState=='complete'?r():(addEventListener('load',r),setTimeout(r,4000))}
 const gate=$('gate'),hold=$('hold'),fill=hold.querySelector('i'),gm=$('gmsg');
 const open=(msg,boom)=>{gateUp=false;root.classList.remove('gated');document.querySelector('main').inert=false;if(boom)S.queries++;gm.textContent=msg;hold.disabled=$('skip').disabled=true;if(boom&&!calm)confetti(innerWidth/2,innerHeight/2,70);setTimeout(()=>{gate.classList.add('go');ss('gate','1');setTimeout(()=>gate.remove(),1000)},calm?200:900)};
 if(ss('gate')||new URLSearchParams(location.search).has('nogate'))gate.remove();
@@ -733,7 +746,7 @@ else{gateUp=true;root.classList.add('gated');document.querySelector('main').iner
  const HOLD='Hold to whisper',idle=()=>{hearing=0;hold.classList.remove('ear');T.textContent=voice?HOLD:'Hold to run ▶'};
  const enter=(m,b)=>{clearTimeout(stopT);const r=rec;rec=null;try{r&&r.abort()}catch{}idle();gateUp=false;if(wantSound)soundOn().then(()=>b&&fx('tada'));open(m,b)};
  /* no microphone, no speech support, or permission refused: fall back to holding the button */
- const plain=why=>{voice=false;hearing=0;rec=null;hold.classList.remove('ear');hold.classList.add('novoice');$('gask').innerHTML='Hold to run <code>hire rohit;</code> to get in.';$('gnote').textContent='Sound on: there is a soundtrack.';gm.textContent=why;idle()};
+ const plain=why=>{voice=false;hearing=0;rec=null;hold.classList.remove('ear');hold.classList.add('novoice');$('gask').innerHTML='Hold to run <code>hire rohit;</code> to get in.';gm.textContent=why;idle()};
  const YES=/\bhired?\b|\bhigher(ed)?\b|\bhi\s?red\b/,NAME=/r[oa]w?\s?h(i|ee)t|rohith?|rowhit|row hit|ro hit/;
  function judge(final){const h=heard.toLowerCase().replace(/[^a-z\s']/g,' ');if(!h.trim())return false;
   if(/\bfired\b/.test(h)){if(final)gm.textContent='Fired? I have not even started yet. Try again.';return false}
